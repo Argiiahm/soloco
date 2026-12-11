@@ -71,7 +71,9 @@ Tidak ada server dan tidak ada data yang dikirim ke mana pun.
   sertifikat penyelesaian
 - Katalog dengan pencarian dan filter, command search Ctrl+K,
   sidebar desktop, bottom nav dan sheet mobile
-- Cover ilustrasi khas per kategori, logo rubah soloco
+- Cover ilustrasi khas per kategori cybersec dan per course Backend
+  (gopher Go, blok modul NestJS, container Docker, dan seterusnya),
+  logo rubah soloco
 - Switch jalur di logo: Keamanan Siber dan Backend Developer
 - Jalur Backend full latihan ngoding, pilih Go atau TypeScript,
   roadmap beginner sampai senior dengan course Segera
@@ -122,7 +124,8 @@ src/
                      final, progress, sertifikat, backend (semua
                      halaman jalur Backend Developer)
   components/        Komponen aplikasi, mesin latihan ngoding
-                     code-exercise.tsx, dan ui/ (shadcn/ui)
+                     code-exercise.tsx, ilustrasi cover Backend per
+                     course backend-cover.tsx, dan ui/ (shadcn/ui)
   lib/
     data.ts          Data 90 course, mesin quiz/challenge/final,
                      materi Batch 1 (course 1-10)

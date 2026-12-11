@@ -10,10 +10,7 @@ import {
   Award01Icon,
   ExternalLinkIcon,
   CodeIcon,
-  Database01Icon,
-  GitBranchIcon,
   Globe02Icon,
-  ApiIcon,
   ContainerIcon,
   Certificate01Icon,
   Copy01Icon,
@@ -47,6 +44,7 @@ import {
 } from "@/lib/backend-store"
 import { rankOf } from "@/lib/store"
 import { CodeExercise } from "@/components/code-exercise"
+import { BackendCover, LangArt } from "@/components/backend-cover"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -69,51 +67,6 @@ export const GROUP_ICON: Record<BeGroup, any> = {
   go: ServerStack01Icon,
   ts: CodeIcon,
   lanjut: ContainerIcon,
-}
-
-const COURSE_ICON: Record<string, React.ComponentProps<typeof HugeiconsIcon>["icon"]> = {
-  "web-http": Globe02Icon,
-  "git-terminal": GitBranchIcon,
-  "database-sql": Database01Icon,
-  "desain-rest-api": ApiIcon,
-  "go-dari-nol": ServerStack01Icon,
-  "typescript-dari-nol": CodeIcon,
-}
-
-export function BackendCover({
-  slug,
-  group,
-  className,
-}: {
-  slug: string
-  group: BeGroup
-  className?: string
-}) {
-  const color = GROUP_COLOR[group]
-  const Icon = COURSE_ICON[slug] || GROUP_ICON[group]
-  return (
-    <div
-      className={cn("relative overflow-hidden", className)}
-      style={{ background: `color-mix(in srgb, ${color} 12%, white)` }}
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 400 160" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-        <g stroke="#334155" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="116" y="30" width="168" height="104" rx="12" fill="#ffffff" />
-          <path d="M116 56 H284" fill="none" />
-          <circle cx="132" cy="43" r="4" fill={color} stroke="none" />
-          <path d="M168 78 L146 94 L168 110 M232 78 L254 94 L232 110" fill="none" stroke={color} strokeWidth="7" />
-          <path d="M210 74 L192 114" fill="none" />
-        </g>
-      </svg>
-      <span
-        className="absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-white shadow-sm"
-        style={{ color }}
-      >
-        <HugeiconsIcon icon={Icon} strokeWidth={2} className="size-5" />
-      </span>
-    </div>
-  )
 }
 
 function StatusBadgeBe({ course }: { course: BeCourse }) {
@@ -256,17 +209,8 @@ export function LangPicker({ compact = false }: { compact?: boolean }) {
           active && "border-primary ring-1 ring-primary"
         )}
       >
-        <span className="flex items-center gap-2.5">
-          <span
-            className="flex size-10 items-center justify-center rounded-full text-white"
-            style={{ background: GROUP_COLOR[lang] }}
-          >
-            <HugeiconsIcon
-              icon={lang === "go" ? ServerStack01Icon : CodeIcon}
-              strokeWidth={2}
-              className="size-5"
-            />
-          </span>
+        <span className="flex items-center gap-3">
+          <LangArt lang={lang} />
           <span className="text-lg font-semibold">{title}</span>
           {active && (
             <Badge className="ml-auto bg-emerald-600 text-white hover:bg-emerald-600">
