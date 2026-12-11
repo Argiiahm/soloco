@@ -16,11 +16,25 @@ tertulis, scope, dan etika selalu ditekankan.
 
 ## Jalur Backend Developer
 
-Belajar backend gaya W3Schools: teori pendek, contoh kode, lalu
-latihan ngoding langsung di halaman. Pilih bahasa Go (framework
-lanjutan Gin) atau TypeScript (framework lanjutan NestJS). Fondasi
-bersama untuk keduanya, roadmap lengkap beginner sampai senior
-termasuk database, Docker, dan CI/CD.
+Belajar backend gaya docs resmi digabung W3Schools: penjelasan,
+seksi Dokumentasi lengkap per lesson, lalu latihan ngoding langsung
+di halaman. Pilih bahasa Go (framework lanjutan Gin) atau TypeScript
+(framework lanjutan NestJS). Fondasi bersama untuk keduanya, roadmap
+lengkap beginner sampai senior termasuk database, Docker, dan CI/CD.
+
+Fase BE-DOK-1: 10 course fundamental (Cara Kerja Web dan HTTP, Git
+dan Terminal, Database dan SQL dari Nol, Desain REST API, Go dari
+Nol, Go Lanjutan dan Concurrency, HTTP API dengan Gin, TypeScript
+dari Nol, Node.js Dasar, NestJS dari Nol), total 80 lesson, kini
+punya seksi Dokumentasi sebelum latihan: definisi dan kapan dipakai,
+sintaks, tabel parameter/opsi/properti, nilai balik atau hasil,
+contoh lengkap plus output, error umum dan cara memperbaikinya,
+catatan penting, dan tautan dokumentasi resmi spesifik topik (MDN,
+git-scm, PostgreSQL, go.dev, pkg.go.dev, Gin, TypeScript, Node.js,
+NestJS). Materi parafrase original Bahasa Indonesia. Course Backend
+lain yang sudah jadi belum didokumentasikan fase ini dan tetap
+berfungsi seperti sebelumnya; fase berikutnya mendokumentasikan
+sisanya dan menyelesaikan 4 course Segera dengan standar yang sama.
 
 Fase BE-1 sampai BE-5 yang sudah jadi dan bisa dikerjakan, total
 22 course, masing-masing 8 lesson plus ujian praktik dan sertifikat:
@@ -155,6 +169,8 @@ src/
     backend-be5.ts   Materi Backend Fase BE-5 (Proyek Akhir Go,
                      Proyek Akhir NestJS, Database Lanjutan dan
                      Redis, Docker dari Nol)
+    backend-docs-*.ts Dokumentasi lengkap per lesson Fase BE-DOK-1
+                     (fondasi, Go, TypeScript; 10 course, 80 lesson)
     backend-store.tsx State jalur, bahasa, dan progress Backend
     code-runner.ts   Strip tipe TypeScript dan pemeriksa latihan
     store.tsx        State progress cybersec dan localStorage

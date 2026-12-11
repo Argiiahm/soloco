@@ -1,5 +1,9 @@
-/* Data jalur Backend Developer (Fase BE-1 sampai BE-5).
-   Gaya W3Schools: teori pendek, contoh kode, latihan ngoding tiap lesson.
+/* Data jalur Backend Developer (Fase BE-1 sampai BE-5, BE-DOK-1).
+   Gaya docs resmi digabung W3Schools: penjelasan, seksi Dokumentasi
+   lengkap per lesson, lalu latihan ngoding. Dokumentasi 10 course
+   fundamental (80 lesson) ada di backend-docs-fondasi.ts,
+   backend-docs-go.ts, dan backend-docs-ts.ts, digabungkan ke lesson
+   lewat BE_DOCS di bawah tanpa mengubah slug dan format progress.
    Course yang belum dibangun materinya ada di ROADMAP dengan ready=false
    dan ditandai "Segera" di katalog. Materi BE-2 ada di backend-be2.ts,
    materi BE-3 ada di backend-be3.ts, materi BE-4 ada di backend-be4.ts,
@@ -29,6 +33,9 @@ import {
   GO_PROYEK_AKHIR,
   NESTJS_PROYEK_AKHIR,
 } from "./backend-be5"
+import { DOCS_FONDASI } from "./backend-docs-fondasi"
+import { DOCS_GO } from "./backend-docs-go"
+import { DOCS_TS } from "./backend-docs-ts"
 
 export type BeGroup = "fondasi" | "go" | "ts" | "lanjut"
 export type BeLang = "go" | "ts"
@@ -48,12 +55,28 @@ export type BeExercise = {
   explain: string
 }
 
+/* Seksi Dokumentasi per lesson, pola halaman docs resmi:
+   definisi dan kapan dipakai, sintaks, tabel parameter/opsi/properti,
+   nilai balik atau hasil, contoh lengkap plus output, error umum,
+   catatan/jebakan, dan tautan dokumentasi resmi spesifik topik. */
+export type BeDocs = {
+  definisi: string
+  sintaks: { lang: string; code: string }
+  tabel: { judul: string; kolom: string[]; baris: string[][] }
+  hasil: string
+  contoh: { lang: string; code: string; output: string }
+  error: string[][]
+  catatan: string[]
+  refs: [string, string][]
+}
+
 export type BeLesson = {
   title: string
   intro: string[]
   example: { lang: string; code: string; note: string }
   exercise: BeExercise
   points: string[]
+  docs?: BeDocs
 }
 
 export type BeCourse = {
@@ -2717,7 +2740,16 @@ export const TS_DARI_NOL: BeCourse = {
   },
 }
 
-export const BE_COURSES: BeCourse[] = [
+/* Dokumentasi per course, urutan array sama dengan urutan lesson.
+   Fase BE-DOK-1: 10 course fundamental, 80 lesson. Course lain yang
+   sudah jadi belum punya docs dan tetap tampil seperti sebelumnya. */
+const BE_DOCS: Record<string, BeDocs[]> = {
+  ...DOCS_FONDASI,
+  ...DOCS_GO,
+  ...DOCS_TS,
+}
+
+const BE_COURSES_RAW: BeCourse[] = [
   WEB_HTTP,
   GIT_TERMINAL,
   DATABASE_SQL,
@@ -2741,6 +2773,17 @@ export const BE_COURSES: BeCourse[] = [
   DATABASE_LANJUTAN_REDIS,
   DOCKER_DARI_NOL,
 ]
+
+export const BE_COURSES: BeCourse[] = BE_COURSES_RAW.map((course) => {
+  const docs = BE_DOCS[course.slug]
+  if (!docs) return course
+  return {
+    ...course,
+    lessons: course.lessons.map((lesson, i) =>
+      docs[i] ? { ...lesson, docs: docs[i] } : lesson
+    ),
+  }
+})
 
 export function beCourse(slug: string) {
   return BE_COURSES.find((c) => c.slug === slug)

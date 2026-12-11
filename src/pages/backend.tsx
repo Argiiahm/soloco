@@ -44,6 +44,7 @@ import {
 } from "@/lib/backend-store"
 import { rankOf } from "@/lib/store"
 import { CodeExercise } from "@/components/code-exercise"
+import { BackendDocs } from "@/components/backend-docs"
 import { BackendCover, LangArt } from "@/components/backend-cover"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -308,13 +309,14 @@ export function BackendHomePage() {
           <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             {started
               ? "Lanjutkan belajar backend"
-              : "Belajar backend, minim teori, full ngoding"}
+              : "Belajar backend terdokumentasi, full ngoding"}
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Gaya belajar seperti W3Schools: penjelasan singkat, contoh kode,
-            lalu latihan langsung di halaman. TypeScript berjalan sungguhan di
-            browser. Go, SQL, HTTP, dan Git dicek otomatis, lengkap dengan
-            instruksi menjalankannya di komputermu.
+            Setiap lesson fundamental punya seksi Dokumentasi lengkap seperti
+            docs resmi: definisi, sintaks, tabel parameter, contoh dan
+            output, error umum, lalu latihan langsung di halaman. TypeScript
+            berjalan sungguhan di browser. Go, SQL, HTTP, dan Git dicek
+            otomatis, lengkap dengan instruksi menjalankannya di komputermu.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -724,8 +726,10 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
                 <div className="min-w-0 flex-1">
                   <div className="leading-snug font-medium">{lesson.title}</div>
                   <div className="mt-0.5 text-sm text-muted-foreground">
-                    Teori singkat, contoh kode, latihan {lesson.exercise.lang}{" "}
-                    . 120 XP
+                    {lesson.docs
+                      ? "Dokumentasi lengkap, contoh kode, latihan "
+                      : "Penjelasan, contoh kode, latihan "}
+                    {lesson.exercise.lang} . 120 XP
                   </div>
                 </div>
                 {open ? (
@@ -949,6 +953,8 @@ export function BackendLessonPage({
             </li>
           ))}
         </ul>
+
+        {lesson.docs && <BackendDocs docs={lesson.docs} />}
       </article>
 
       <div className="mt-5">
