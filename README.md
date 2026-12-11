@@ -15,7 +15,7 @@ dan tidak ada data yang dikirim ke server.
 ## Fitur
 
 - 90 course terbuka semua dalam 13 kategori, 721 lesson
-- 561 lesson yang sudah diperdalam per batch (course 1-70): contoh
+- 641 lesson yang sudah diperdalam per batch (course 1-80): contoh
   konkret Indonesia, tabel perbandingan, miskonsepsi, checklist,
   ringkasan, dan quiz skenario dengan pembahasan
 - Quiz 3 soal per lesson, field challenge per course (Classify,
@@ -79,6 +79,7 @@ src/
     batch5.ts        Materi mendalam course 41-50
     batch6.ts        Materi mendalam course 51-60
     batch7.ts        Materi mendalam course 61-70
+    batch8.ts        Materi mendalam course 71-80
     store.tsx        State progress dan localStorage
   hooks/             Hook pendukung (mis. deteksi mobile)
 public/assets/       Logo soloco
@@ -87,6 +88,6 @@ vanilla-index.html   Versi vanilla awal, sumber data Batch 1
 ```
 
 Pendalaman materi berjalan per batch 10 course. Batch berikutnya
-(course 71-90) mengikuti pola yang sama: berkas `batchN.ts` baru
+(course 81-90) mengikuti pola yang sama: berkas `batchN.ts` baru
 yang digabungkan di `src/lib/data.ts`, tanpa mengubah ID course
 dan format progress.
