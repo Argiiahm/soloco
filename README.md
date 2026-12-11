@@ -87,6 +87,37 @@ localStorage kunci `bks-progress-v1`, Backend terpisah di
 `soloco-backend-progress-v1`, jalur terakhir di `soloco-track-v1`.
 Tidak ada server dan tidak ada data yang dikirim ke mana pun.
 
+## Studi kasus
+
+Fase Studi Kasus 1 menambahkan studi kasus interaktif bertahap di
+kedua jalur. Setiap course mendapat satu studi kasus utama yang
+tampil di halaman course (tab Studi Kasus di Keamanan Siber, seksi
+Studi Kasus di Backend): latar dan masalah konteks Indonesia
+(organisasi fiktif realistis), bukti berupa log/data/kode/tabel,
+tiga tahap keputusan interaktif yang terbuka berurutan (pilihan
+keputusan dengan pembahasan benar dan salah, urutan langkah, dan
+perbaikan kode yang dicek otomatis), lalu pembahasan lengkap:
+akar masalah, langkah penyelesaian, hasil terukur, pelajaran, dan
+referensi resmi course. Status selesai studi kasus tersimpan
+terpisah di localStorage kunci `soloco-cases-v1` (150 XP per studi
+kasus) tanpa mengubah progress lesson, challenge, final, maupun
+sertifikat.
+
+- Backend: 26 studi kasus, satu per course, misalnya pesanan ganda
+  karena POST tidak idempotent, .env bocor ke repo publik, fan-out
+  JOIN, deadlock channel Go, N+1 query, JWT bocor, stok minus race
+  condition, cache basi dan stampede, container tidak mau start,
+  pipeline CI gagal, antrean menumpuk dan pesan beracun, sampai
+  system design flash sale UMKM.
+- Keamanan Siber: course 1-30 sudah punya studi kasus defensif,
+  misalnya audit fondasi, diagnosis DNS, SYN flood, exfiltrasi
+  lewat DNS, cookie tanpa flag, miner di server Linux, akun
+  layanan masuk Domain Admins, MFA fatigue, broken access control,
+  credential stuffing, SQL injection dan XSS di aplikasi sendiri,
+  CSRF, session fixation, BOLA API, bucket publik, sampai VPN
+  vendor. Course 31-90 menyusul pada fase berikutnya dan ditandai
+  jujur sebagai Segera di halaman course.
+
 ## Fitur
 
 - 90 course terbuka semua dalam 13 kategori, 721 lesson
@@ -103,6 +134,9 @@ Tidak ada server dan tidak ada data yang dikirim ke mana pun.
   (gopher Go, blok modul NestJS, container Docker, dan seterusnya),
   logo rubah soloco
 - Switch jalur di logo: Keamanan Siber dan Backend Developer
+- Studi kasus interaktif bertahap: 26 di Backend (semua course) dan
+  30 di Keamanan Siber (course 1-30; 31-90 menyusul), status
+  tersimpan terpisah dari progress lesson
 - Jalur Backend full latihan ngoding, pilih Go atau TypeScript,
   roadmap beginner sampai senior 26 course dan 208 lesson semuanya
   terdokumentasi lengkap
@@ -153,7 +187,8 @@ src/
                      final, progress, sertifikat, backend (semua
                      halaman jalur Backend Developer)
   components/        Komponen aplikasi, mesin latihan ngoding
-                     code-exercise.tsx, ilustrasi cover Backend per
+                     code-exercise.tsx, mesin studi kasus
+                     case-study.tsx, ilustrasi cover Backend per
                      course backend-cover.tsx, dan ui/ (shadcn/ui)
   lib/
     data.ts          Data 90 course, mesin quiz/challenge/final,
@@ -182,6 +217,9 @@ src/
     backend-docs-*.ts Dokumentasi lengkap per lesson Fase BE-DOK-1
                      dan BE-DOK-2 (seluruh 26 course, 208 lesson)
     backend-store.tsx State jalur, bahasa, dan progress Backend
+    cases.tsx        Tipe dan state studi kasus (soloco-cases-v1)
+    cases-backend.ts 26 studi kasus Backend, satu per course
+    cases-cyber.ts   30 studi kasus Keamanan Siber course 1-30
     code-runner.ts   Strip tipe TypeScript dan pemeriksa latihan
     store.tsx        State progress cybersec dan localStorage
   hooks/             Hook pendukung (mis. deteksi mobile)

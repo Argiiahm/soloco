@@ -12,7 +12,15 @@ import {
   ChevronDownIcon,
   CheckmarkCircle02Icon,
 } from "@hugeicons/core-free-icons"
-import { COURSES, CATS } from "@/lib/data"
+import { COURSES, CATS, refsFor } from "@/lib/data"
+import { BE_CASES } from "@/lib/cases-backend"
+import { CYBER_CASES } from "@/lib/cases-cyber"
+import {
+  CasesProvider,
+  caseKeyBackend,
+  caseKeyCyber,
+} from "@/lib/cases"
+import { CaseStudyPage } from "@/components/case-study"
 import {
   ProgressProvider,
   useProgress,
@@ -169,6 +177,36 @@ function routePage(hash: string, track: Track) {
       page: <LessonPage course={COURSES[+seg[1] - 1]} idx={+seg[2]} />,
       key: `lesson-${seg[1]}-${seg[2]}`,
     }
+  if (seg[0] === "studi-kasus" && beCourse(seg[1] || "") && BE_CASES[seg[1]])
+    return {
+      page: (
+        <CaseStudyPage
+          caseKey={caseKeyBackend(seg[1])}
+          study={BE_CASES[seg[1]]}
+          courseTitle={beCourse(seg[1])!.title}
+          courseHref={`#/course/${seg[1]}`}
+          refs={beCourse(seg[1])!.refs}
+        />
+      ),
+      key: `be-kasus-${seg[1]}`,
+    }
+  if (
+    seg[0] === "studi-kasus" &&
+    COURSES[+seg[1] - 1] &&
+    CYBER_CASES[+seg[1]]
+  )
+    return {
+      page: (
+        <CaseStudyPage
+          caseKey={caseKeyCyber(+seg[1])}
+          study={CYBER_CASES[+seg[1]]}
+          courseTitle={COURSES[+seg[1] - 1].title}
+          courseHref={`#/course/${seg[1]}`}
+          refs={refsFor(COURSES[+seg[1] - 1]) as [string, string][]}
+        />
+      ),
+      key: `kasus-${seg[1]}`,
+    }
   if (seg[0] === "challenge" && COURSES[+seg[1] - 1])
     return {
       page: <ChallengePage course={COURSES[+seg[1] - 1]} />,
@@ -219,6 +257,7 @@ const NAV = [
       h.startsWith("#/course") ||
       h.startsWith("#/lesson") ||
       h.startsWith("#/challenge") ||
+      h.startsWith("#/studi-kasus") ||
       h.startsWith("#/final"),
   },
   {
@@ -245,14 +284,14 @@ const TRACKS: {
   {
     id: "cybersec",
     title: "Keamanan Siber",
-    desc: "90 course, 721 lesson, field challenge",
+    desc: "90 course, 721 lesson, studi kasus course 1-30",
     subtitle: "Belajar Keamanan Siber",
     icon: Shield01Icon,
   },
   {
     id: "backend",
     title: "Backend Developer",
-    desc: "Go atau TypeScript, full latihan ngoding",
+    desc: "Go atau TypeScript, latihan ngoding, 26 studi kasus",
     subtitle: "Backend Developer",
     icon: ServerStack01Icon,
   },
@@ -468,8 +507,8 @@ function AppSidebar({ hash }: { hash: string }) {
       <SidebarFooter>
         <p className="px-2 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
           {track === "backend"
-            ? "Seluruh 26 course Backend sudah jadi dan terdokumentasi. Progress Backend tersimpan terpisah di browser ini."
-            : "90 course terbuka semua. Progress tersimpan di browser ini."}
+            ? "Seluruh 26 course Backend terdokumentasi dan punya studi kasus. Progress tersimpan terpisah di browser ini."
+            : "90 course terbuka semua, studi kasus course 1-30. Progress tersimpan di browser ini."}
         </p>
       </SidebarFooter>
     </Sidebar>
@@ -711,7 +750,10 @@ function Shell() {
   React.useEffect(() => {
     const seg = hash.replace(/^#/, "").split("?")[0].split("/").filter(Boolean)
     if (
-      (seg[0] === "course" || seg[0] === "lesson" || seg[0] === "final") &&
+      (seg[0] === "course" ||
+        seg[0] === "lesson" ||
+        seg[0] === "final" ||
+        seg[0] === "studi-kasus") &&
       seg[1]
     ) {
       if (beCourse(seg[1])) {
@@ -762,8 +804,8 @@ function Shell() {
         <footer className="border-t px-4 py-6 pb-24 text-sm text-muted-foreground sm:px-6 md:pb-6">
           <p className="mx-auto max-w-7xl">
             {track === "backend"
-              ? "Jalur Backend Developer: fondasi bersama, Go dengan Gin, TypeScript dengan NestJS, database, Docker, dan CI/CD. Materi Bahasa Indonesia berdasarkan dokumentasi resmi MDN, Git, PostgreSQL, go.dev, dan TypeScript."
-              : "Materi ditulis ulang dalam Bahasa Indonesia berdasarkan sumber resmi seperti NIST, OWASP, CISA, MITRE ATT&CK, dan IETF. 90 course, 721 lesson, 90 field challenge, 90 final assessment."}
+              ? "Jalur Backend Developer: fondasi bersama, Go dengan Gin, TypeScript dengan NestJS, database, Docker, dan CI/CD, plus 26 studi kasus interaktif. Materi Bahasa Indonesia berdasarkan dokumentasi resmi MDN, Git, PostgreSQL, go.dev, dan TypeScript."
+              : "Materi ditulis ulang dalam Bahasa Indonesia berdasarkan sumber resmi seperti NIST, OWASP, CISA, MITRE ATT&CK, dan IETF. 90 course, 721 lesson, 90 field challenge, 90 final assessment, dan studi kasus interaktif course 1-30."}
           </p>
         </footer>
       </SidebarInset>
@@ -778,9 +820,11 @@ export default function App() {
   return (
     <ProgressProvider>
       <BackendProvider>
-        <TooltipProvider>
-          <Shell />
-        </TooltipProvider>
+        <CasesProvider>
+          <TooltipProvider>
+            <Shell />
+          </TooltipProvider>
+        </CasesProvider>
       </BackendProvider>
     </ProgressProvider>
   )

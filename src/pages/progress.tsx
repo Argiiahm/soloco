@@ -11,6 +11,7 @@ import {
   missions,
 } from "@/lib/store"
 import { CourseCard, CatIcon } from "@/components/course-card"
+import { useCases, casesDoneCount, CASE_XP } from "@/lib/cases"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -30,6 +31,8 @@ function Stat({ num, lbl }: { num: string; lbl: string }) {
 
 export function ProgressPage() {
   const { state } = useProgress()
+  const { cases } = useCases()
+  const cyberCasesDone = casesDoneCount(cases, "cyber:")
   const xp = totalXP(state)
   const lessons = Object.keys(state.lessons).length
   const doneCourses = COURSES.filter(
@@ -47,11 +50,16 @@ export function ProgressPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Progress saya</h1>
         <p className="mt-2 text-muted-foreground">
           Progress tersimpan di browser ini dan tetap ada setelah reload.
+          Studi kasus tersedia untuk course 1-30, course 31-90 menyusul.
         </p>
-        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Stat num={xp.toLocaleString("id-ID")} lbl={`Total XP, rank ${rankOf(xp)}`} />
           <Stat num={`${lessons} / 721`} lbl="Lesson selesai" />
           <Stat num={`${doneCourses} / 90`} lbl="Course selesai" />
+          <Stat
+            num={`${cyberCasesDone} / 30`}
+            lbl={`Studi kasus selesai, +${cyberCasesDone * CASE_XP} XP`}
+          />
           <Stat num={`${streakOf(state)} hari`} lbl="Streak belajar" />
         </div>
         <Card className="mt-3">

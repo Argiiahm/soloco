@@ -46,6 +46,9 @@ import { rankOf } from "@/lib/store"
 import { CodeExercise } from "@/components/code-exercise"
 import { BackendDocs } from "@/components/backend-docs"
 import { BackendCover, LangArt } from "@/components/backend-cover"
+import { BE_CASES } from "@/lib/cases-backend"
+import { useCases, casesDoneCount, caseKeyBackend, CASE_XP } from "@/lib/cases"
+import { CaseStudyCard } from "@/components/case-study"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -324,9 +327,9 @@ export function BackendHomePage() {
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
             Seluruh 26 course dan 208 lesson punya seksi Dokumentasi lengkap
             seperti docs resmi: definisi, sintaks, tabel parameter, contoh dan
-            output, error umum, lalu latihan langsung di halaman. TypeScript
-            berjalan sungguhan di browser. Go, SQL, HTTP, dan Git dicek
-            otomatis, lengkap dengan instruksi menjalankannya di komputermu.
+            output, error umum, lalu latihan langsung di halaman. Setiap course
+            juga punya studi kasus interaktif: masalah nyata, bukti log dan
+            data, tahap keputusan, lalu pembahasan lengkap.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -531,8 +534,8 @@ export function BackendCatalogPage({
       </h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">
         Roadmap lengkap dari beginner sampai senior. Seluruh 26 course sudah
-        jadi, 208 lesson semuanya punya seksi Dokumentasi lengkap dan latihan
-        ngoding.
+        jadi, 208 lesson terdokumentasi lengkap, dan setiap course punya satu
+        studi kasus interaktif.
       </p>
 
       <div className="mt-6">
@@ -812,6 +815,17 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
             )}
           </div>
         </div>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="mb-4 text-xl font-semibold tracking-tight">
+          Studi Kasus
+        </h2>
+        <CaseStudyCard
+          caseKey={caseKeyBackend(course.slug)}
+          href={`#/studi-kasus/${course.slug}`}
+          study={BE_CASES[course.slug]}
+        />
       </section>
 
       <section className="mt-8 rounded-2xl border bg-card p-6">
@@ -1127,6 +1141,8 @@ export function BackendFinalPage({ course }: { course: BeCourse }) {
 
 export function BackendProgressPage() {
   const { be } = useBackend()
+  const { cases } = useCases()
+  const beCasesDone = casesDoneCount(cases, "be:")
   const xp = beXP(be)
   const ready = BE_COURSES.filter(
     (c) => c.group === "fondasi" || c.group === be.lang
@@ -1151,13 +1167,17 @@ export function BackendProgressPage() {
             ? ` Bahasa pilihanmu: ${be.lang === "go" ? "Go" : "TypeScript"}.`
             : " Kamu belum memilih bahasa."}
         </p>
-        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Stat
             num={xp.toLocaleString("id-ID")}
             lbl={`Total XP, rank ${rankOf(xp)}`}
           />
           <Stat num={`${lessons} / ${totalLessons}`} lbl="Lesson selesai" />
           <Stat num={`${doneCourses} / ${ready.length}`} lbl="Course selesai" />
+          <Stat
+            num={`${beCasesDone} / 26`}
+            lbl={`Studi kasus selesai, +${beCasesDone * CASE_XP} XP`}
+          />
           <Stat num={`${beStreak(be)} hari`} lbl="Streak belajar" />
         </div>
         <Card className="mt-3">

@@ -19,6 +19,9 @@ import {
   type Course,
 } from "@/lib/store"
 import { CatIcon, CourseCover, StatusBadge } from "@/components/course-card"
+import { CYBER_CASES } from "@/lib/cases-cyber"
+import { useCases, caseKeyCyber } from "@/lib/cases"
+import { CaseStudyCard } from "@/components/case-study"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
@@ -91,6 +94,7 @@ function MissionRow({
 
 export function CoursePage({ course }: { course: Course }) {
   const { state, update } = useProgress()
+  const { cases } = useCases()
   React.useEffect(() => {
     if (state.last !== course.id)
       update((s) => ({ ...s, last: course.id }))
@@ -109,6 +113,14 @@ export function CoursePage({ course }: { course: Course }) {
     ["Lesson", String(course.topics.length)],
     ["Field challenge", course.challenge],
     ["Final assessment", "6 soal"],
+    [
+      "Studi kasus",
+      CYBER_CASES[course.id]
+        ? cases.done[caseKeyCyber(course.id)]
+          ? "Selesai"
+          : "Tersedia"
+        : "Segera (fase berikutnya)",
+    ],
     ["Total XP course", String(course.topics.length * 195 + 540)],
     ["Progress kamu", `${pct}%`],
   ]
@@ -198,6 +210,17 @@ export function CoursePage({ course }: { course: Course }) {
       <Tabs defaultValue="materi" className="mt-8">
         <TabsList>
           <TabsTrigger value="materi">Materi</TabsTrigger>
+          <TabsTrigger value="studi-kasus">
+            Studi Kasus
+            {CYBER_CASES[course.id] &&
+              cases.done[caseKeyCyber(course.id)] && (
+                <HugeiconsIcon
+                  icon={CheckmarkCircle02Icon}
+                  strokeWidth={2}
+                  className="size-4 text-emerald-600"
+                />
+              )}
+          </TabsTrigger>
           <TabsTrigger value="referensi">Referensi</TabsTrigger>
         </TabsList>
         <TabsContent value="materi" className="mt-4">
@@ -330,6 +353,14 @@ export function CoursePage({ course }: { course: Course }) {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+        </TabsContent>
+        <TabsContent value="studi-kasus" className="mt-4">
+          <CaseStudyCard
+            caseKey={caseKeyCyber(course.id)}
+            href={`#/studi-kasus/${course.id}`}
+            study={CYBER_CASES[course.id]}
+            segeraNote={`Studi kasus course ${course.id} menyusul pada fase berikutnya. Saat ini course 1-30 sudah punya studi kasus interaktif; course 31-90 menyusul dengan standar yang sama.`}
+          />
         </TabsContent>
         <TabsContent value="referensi" className="mt-4">
           <section className="rounded-2xl border bg-card p-6">
