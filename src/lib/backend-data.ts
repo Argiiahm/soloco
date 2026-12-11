@@ -1,13 +1,17 @@
-/* Data jalur Backend Developer (Fase BE-1 sampai BE-5, BE-DOK-1).
-   Gaya docs resmi digabung W3Schools: penjelasan, seksi Dokumentasi
-   lengkap per lesson, lalu latihan ngoding. Dokumentasi 10 course
-   fundamental (80 lesson) ada di backend-docs-fondasi.ts,
-   backend-docs-go.ts, dan backend-docs-ts.ts, digabungkan ke lesson
-   lewat BE_DOCS di bawah tanpa mengubah slug dan format progress.
-   Course yang belum dibangun materinya ada di ROADMAP dengan ready=false
-   dan ditandai "Segera" di katalog. Materi BE-2 ada di backend-be2.ts,
-   materi BE-3 ada di backend-be3.ts, materi BE-4 ada di backend-be4.ts,
-   materi BE-5 ada di backend-be5.ts. */
+/* Data jalur Backend Developer (Fase BE-1 sampai BE-5, BE-DOK-1,
+   BE-DOK-2). Gaya docs resmi digabung W3Schools: penjelasan, seksi
+   Dokumentasi lengkap per lesson, lalu latihan ngoding. Seluruh
+   26 course dan 208 lesson kini terdokumentasi: 10 course
+   fundamental (80 lesson) di backend-docs-fondasi.ts,
+   backend-docs-go.ts, dan backend-docs-ts.ts; 12 course berikutnya
+   (96 lesson) di backend-docs-go2.ts, backend-docs-go3.ts,
+   backend-docs-ts2.ts, backend-docs-ts3.ts, dan
+   backend-docs-lanjut.ts; 4 course terakhir yang dibangun langsung
+   terdokumentasi (32 lesson, materi di backend-be6.ts) di
+   backend-docs-be6a.ts dan backend-docs-be6b.ts. Semua digabungkan
+   ke lesson lewat BE_DOCS di bawah tanpa mengubah slug dan format
+   progress. Materi BE-2 ada di backend-be2.ts, BE-3 di
+   backend-be3.ts, BE-4 di backend-be4.ts, BE-5 di backend-be5.ts. */
 
 import {
   GO_GIN_API,
@@ -33,9 +37,22 @@ import {
   GO_PROYEK_AKHIR,
   NESTJS_PROYEK_AKHIR,
 } from "./backend-be5"
+import {
+  CICD_GITHUB_ACTIONS,
+  DEPLOY_OBSERVABILITY,
+  MICROSERVICES_QUEUE,
+  SYSTEM_DESIGN,
+} from "./backend-be6"
 import { DOCS_FONDASI } from "./backend-docs-fondasi"
 import { DOCS_GO } from "./backend-docs-go"
 import { DOCS_TS } from "./backend-docs-ts"
+import { DOCS_GO2 } from "./backend-docs-go2"
+import { DOCS_GO3 } from "./backend-docs-go3"
+import { DOCS_TS2 } from "./backend-docs-ts2"
+import { DOCS_TS3 } from "./backend-docs-ts3"
+import { DOCS_LANJUT } from "./backend-docs-lanjut"
+import { DOCS_BE6A } from "./backend-docs-be6a"
+import { DOCS_BE6B } from "./backend-docs-be6b"
 
 export type BeGroup = "fondasi" | "go" | "ts" | "lanjut"
 export type BeLang = "go" | "ts"
@@ -297,32 +314,32 @@ export const ROADMAP: RoadmapItem[] = [
     title: "CI/CD GitHub Actions",
     group: "lanjut",
     level: "Lanjutan",
-    desc: "Workflow test, build image, dan deploy otomatis tiap push.",
-    ready: false,
+    desc: "Workflow test, cache, service container, secret, build image, dan deploy otomatis tiap push.",
+    ready: true,
   },
   {
     slug: "deploy-observability",
     title: "Deploy dan Observability",
     group: "lanjut",
     level: "Lanjutan",
-    desc: "Deploy ke server, log terstruktur, metrics, tracing, dan alert.",
-    ready: false,
+    desc: "Deploy container ke server, migration aman, log terstruktur, metrics Prometheus, Grafana, tracing, dan alert.",
+    ready: true,
   },
   {
     slug: "microservices-queue",
     title: "Microservices dan Message Queue",
     group: "lanjut",
     level: "Ahli",
-    desc: "Kapan memecah service, komunikasi antar service, dan antrean pesan.",
-    ready: false,
+    desc: "Kapan memecah monolith, batas service, RabbitMQ, Kafka, outbox, saga, dan API gateway.",
+    ready: true,
   },
   {
     slug: "system-design",
     title: "System Design untuk Backend",
     group: "lanjut",
     level: "Ahli",
-    desc: "Merancang sistem skala besar: load balancer, sharding, dan trade-off.",
-    ready: false,
+    desc: "Merancang sistem skala besar: estimasi, load balancer, cache, scaling database, antrean, dan konsistensi.",
+    ready: true,
   },
 ]
 
@@ -2741,12 +2758,20 @@ export const TS_DARI_NOL: BeCourse = {
 }
 
 /* Dokumentasi per course, urutan array sama dengan urutan lesson.
-   Fase BE-DOK-1: 10 course fundamental, 80 lesson. Course lain yang
-   sudah jadi belum punya docs dan tetap tampil seperti sebelumnya. */
+   BE-DOK-1: 10 course fundamental, 80 lesson. BE-DOK-2: 12 course
+   berikutnya, 96 lesson, plus 4 course terakhir, 32 lesson. Total
+   26 course dan 208 lesson semuanya punya seksi Dokumentasi. */
 const BE_DOCS: Record<string, BeDocs[]> = {
   ...DOCS_FONDASI,
   ...DOCS_GO,
   ...DOCS_TS,
+  ...DOCS_GO2,
+  ...DOCS_GO3,
+  ...DOCS_TS2,
+  ...DOCS_TS3,
+  ...DOCS_LANJUT,
+  ...DOCS_BE6A,
+  ...DOCS_BE6B,
 }
 
 const BE_COURSES_RAW: BeCourse[] = [
@@ -2772,6 +2797,10 @@ const BE_COURSES_RAW: BeCourse[] = [
   NESTJS_PROYEK_AKHIR,
   DATABASE_LANJUTAN_REDIS,
   DOCKER_DARI_NOL,
+  CICD_GITHUB_ACTIONS,
+  DEPLOY_OBSERVABILITY,
+  MICROSERVICES_QUEUE,
+  SYSTEM_DESIGN,
 ]
 
 export const BE_COURSES: BeCourse[] = BE_COURSES_RAW.map((course) => {

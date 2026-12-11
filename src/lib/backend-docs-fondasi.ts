@@ -482,7 +482,7 @@ drwxr-xr-x 2 budi budi 4096 Des 11 23:40 src`,
       ],
       refs: [
         ["man7.org, ls(1) manual page", "https://man7.org/linux/man-pages/man1/ls.1.html"],
-        ["Pro Git, buku resmi Git", "http://git-scm.com/book/en/v2.html"],
+        ["Pro Git, buku resmi Git", "https://git-scm.com/book/en/v2"],
       ],
     },
     {
@@ -531,7 +531,7 @@ cat app.log | grep "500" | tail -20`,
       ],
       refs: [
         ["man7.org, grep(1) manual page", "https://man7.org/linux/man-pages/man1/grep.1.html"],
-        ["Pro Git, buku resmi Git", "http://git-scm.com/book/en/v2.html"],
+        ["Pro Git, buku resmi Git", "https://git-scm.com/book/en/v2"],
       ],
     },
     {
@@ -584,7 +584,7 @@ a1b2c3d chore: mulai proyek toko`,
       ],
       refs: [
         ["Dokumentasi Git, git-init", "https://git-scm.com/docs/git-init"],
-        ["Pro Git, buku resmi Git", "http://git-scm.com/book/en/v2.html"],
+        ["Pro Git, buku resmi Git", "https://git-scm.com/book/en/v2"],
       ],
     },
     {

@@ -117,8 +117,8 @@ export function BackendCard({ course }: { course: BeCourse }) {
         </p>
         <Progress value={pct} className="mt-4" aria-label="Progress course" />
         <p className="mt-2 text-xs text-muted-foreground">
-          {course.lessons.length} lesson latihan ngoding . Ujian praktik .{" "}
-          {pct}%
+          {course.lessons.length} lesson latihan ngoding . Ujian praktik . {pct}
+          %
         </p>
         <div className="mt-4 flex items-center justify-between gap-3">
           <StatusBadgeBe course={course} />
@@ -246,13 +246,21 @@ export function LangPicker({ compact = false }: { compact?: boolean }) {
         "go",
         "Go",
         "Bahasa cepat dan sederhana dari Google. Cocok untuk API dan service yang butuh performa, lanjut ke framework Gin.",
-        ["Go dari Nol sudah bisa dikerjakan", "Lanjut: Gin, database, auth, testing", "Concurrency bawaan bahasa"]
+        [
+          "Go dari Nol sudah bisa dikerjakan",
+          "Lanjut: Gin, database, auth, testing",
+          "Concurrency bawaan bahasa",
+        ]
       )}
       {option(
         "ts",
         "TypeScript",
         "JavaScript bertipe yang dipakai luas di startup dan perusahaan. Lanjut ke Node.js lalu framework NestJS.",
-        ["TypeScript dari Nol, kode jalan di browser", "Lanjut: Node.js, NestJS, Prisma", "Satu bahasa untuk frontend dan backend"]
+        [
+          "TypeScript dari Nol, kode jalan di browser",
+          "Lanjut: Node.js, NestJS, Prisma",
+          "Satu bahasa untuk frontend dan backend",
+        ]
       )}
     </div>
   )
@@ -293,8 +301,7 @@ export function BackendHomePage() {
     (be.last && beCourse(be.last)) ||
     ready.find((c) => beStatus(be, c) === "berjalan") ||
     ready[0]
-  if (cont && !beNext(be, cont))
-    cont = ready.find((c) => beNext(be, c)) || cont
+  if (cont && !beNext(be, cont)) cont = ready.find((c) => beNext(be, c)) || cont
   const nm = cont ? beNext(be, cont) : null
   const started = lessonsDone > 0
 
@@ -302,7 +309,10 @@ export function BackendHomePage() {
     <div className="flex flex-col gap-10">
       <section className="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <Badge variant="secondary" className="mb-4 max-w-full whitespace-normal">
+          <Badge
+            variant="secondary"
+            className="mb-4 max-w-full whitespace-normal"
+          >
             <HugeiconsIcon icon={ServerStack01Icon} strokeWidth={2} />
             Backend Developer . Go atau TypeScript . Full latihan ngoding
           </Badge>
@@ -312,8 +322,8 @@ export function BackendHomePage() {
               : "Belajar backend terdokumentasi, full ngoding"}
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Setiap lesson fundamental punya seksi Dokumentasi lengkap seperti
-            docs resmi: definisi, sintaks, tabel parameter, contoh dan
+            Seluruh 26 course dan 208 lesson punya seksi Dokumentasi lengkap
+            seperti docs resmi: definisi, sintaks, tabel parameter, contoh dan
             output, error umum, lalu latihan langsung di halaman. TypeScript
             berjalan sungguhan di browser. Go, SQL, HTTP, dan Git dicek
             otomatis, lengkap dengan instruksi menjalankannya di komputermu.
@@ -331,7 +341,10 @@ export function BackendHomePage() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Stat num={xp.toLocaleString("id-ID")} lbl={`Total XP, rank ${rankOf(xp)}`} />
+          <Stat
+            num={xp.toLocaleString("id-ID")}
+            lbl={`Total XP, rank ${rankOf(xp)}`}
+          />
           <Stat num={`${lessonsDone} / ${totalLessons}`} lbl="Lesson selesai" />
           <Stat num={`${beStreak(be)} hari`} lbl="Streak belajar" />
           <Stat num={`${certs} sertifikat`} lbl="Course backend selesai" />
@@ -417,8 +430,8 @@ export function BackendHomePage() {
         </h2>
         <p className="mt-1 mb-5 text-sm text-muted-foreground">
           Fondasi bersama, jalur bahasa pilihanmu, lalu lanjutan bersama
-          termasuk Docker dan CI/CD. Course bertanda Segera sedang dibangun
-          materinya.
+          termasuk Docker, CI/CD, deploy, microservices, dan system design.
+          Seluruh 26 course sudah jadi dan terdokumentasi.
         </p>
         <div className="flex flex-col gap-6">
           {(["fondasi", be.lang, "lanjut"] as (BeGroup | null)[])
@@ -451,7 +464,10 @@ export function BackendHomePage() {
                       <span className="min-w-0">
                         <span className="block leading-snug font-medium">
                           {r.ready ? (
-                            <a href={`#/course/${r.slug}`} className="hover:underline">
+                            <a
+                              href={`#/course/${r.slug}`}
+                              className="hover:underline"
+                            >
                               {r.title}
                             </a>
                           ) : (
@@ -499,11 +515,12 @@ export function BackendCatalogPage({
       .toLowerCase()
       .includes(q.toLowerCase())
   })
-  const groups = (
-    ["fondasi", "go", "ts", "lanjut"] as BeGroup[]
-  ).filter(
+  const groups = (["fondasi", "go", "ts", "lanjut"] as BeGroup[]).filter(
     (g) =>
-      (g === "fondasi" || g === "lanjut" || g === be.lang || g === groupFilter) &&
+      (g === "fondasi" ||
+        g === "lanjut" ||
+        g === be.lang ||
+        g === groupFilter) &&
       (!groupFilter || g === groupFilter)
   )
 
@@ -513,9 +530,9 @@ export function BackendCatalogPage({
         Katalog Backend Developer
       </h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">
-        Roadmap lengkap dari beginner sampai senior. Fondasi bersama dan
-        course bahasa pilihanmu yang sudah jadi bisa langsung dikerjakan,
-        sisanya bertanda Segera.
+        Roadmap lengkap dari beginner sampai senior. Seluruh 26 course sudah
+        jadi, 208 lesson semuanya punya seksi Dokumentasi lengkap dan latihan
+        ngoding.
       </p>
 
       <div className="mt-6">
@@ -607,8 +624,7 @@ export function BackendCatalogPage({
 export function BackendCoursePage({ course }: { course: BeCourse }) {
   const { be, updateBe } = useBackend()
   React.useEffect(() => {
-    if (be.last !== course.slug)
-      updateBe((s) => ({ ...s, last: course.slug }))
+    if (be.last !== course.slug) updateBe((s) => ({ ...s, last: course.slug }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course.slug])
 
@@ -765,10 +781,16 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
                 !finalOpen && "bg-muted text-muted-foreground"
               )}
             >
-              <HugeiconsIcon icon={Award01Icon} strokeWidth={2} className="size-5" />
+              <HugeiconsIcon
+                icon={Award01Icon}
+                strokeWidth={2}
+                className="size-5"
+              />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="leading-snug font-medium">{course.final.title}</div>
+              <div className="leading-snug font-medium">
+                {course.final.title}
+              </div>
               <div className="mt-0.5 text-sm text-muted-foreground">
                 Satu latihan integratif . 280 XP . Sertifikat course
               </div>
@@ -833,8 +855,7 @@ export function BackendLessonPage({
 
   React.useEffect(() => {
     setPassed(false)
-    if (be.last !== course.slug)
-      updateBe((s) => ({ ...s, last: course.slug }))
+    if (be.last !== course.slug) updateBe((s) => ({ ...s, last: course.slug }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course.slug, idx])
 
@@ -989,11 +1010,7 @@ export function BackendLessonPage({
           <p className="text-sm text-muted-foreground">
             Luluskan latihan ngoding di atas untuk menyelesaikan lesson ini.
           </p>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => complete(true)}
-          >
+          <Button variant="ghost" size="sm" onClick={() => complete(true)}>
             Saya sudah praktik di komputer sendiri, tandai selesai
           </Button>
         </div>
@@ -1014,8 +1031,7 @@ export function BackendFinalPage({ course }: { course: BeCourse }) {
 
   React.useEffect(() => {
     setPassed(false)
-    if (be.last !== course.slug)
-      updateBe((s) => ({ ...s, last: course.slug }))
+    if (be.last !== course.slug) updateBe((s) => ({ ...s, last: course.slug }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course.slug])
 
@@ -1136,7 +1152,10 @@ export function BackendProgressPage() {
             : " Kamu belum memilih bahasa."}
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat num={xp.toLocaleString("id-ID")} lbl={`Total XP, rank ${rankOf(xp)}`} />
+          <Stat
+            num={xp.toLocaleString("id-ID")}
+            lbl={`Total XP, rank ${rankOf(xp)}`}
+          />
           <Stat num={`${lessons} / ${totalLessons}`} lbl="Lesson selesai" />
           <Stat num={`${doneCourses} / ${ready.length}`} lbl="Course selesai" />
           <Stat num={`${beStreak(be)} hari`} lbl="Streak belajar" />
@@ -1144,7 +1163,9 @@ export function BackendProgressPage() {
         <Card className="mt-3">
           <CardContent className="py-1">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-medium">Progress course yang sudah jadi</span>
+              <span className="font-medium">
+                Progress course yang sudah jadi
+              </span>
               <span className="text-sm text-muted-foreground">
                 {doneMissions} dari {totalMissions} selesai .{" "}
                 {totalMissions
@@ -1210,7 +1231,9 @@ export function BackendProgressPage() {
                       style={{ color: GROUP_COLOR[g] }}
                     />
                     <span className="font-medium">{GROUP_LABEL[g]}</span>
-                    <span className="ml-auto text-sm font-semibold">{pct}%</span>
+                    <span className="ml-auto text-sm font-semibold">
+                      {pct}%
+                    </span>
                   </div>
                   <Progress
                     value={pct}

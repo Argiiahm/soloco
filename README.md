@@ -22,22 +22,22 @@ di halaman. Pilih bahasa Go (framework lanjutan Gin) atau TypeScript
 (framework lanjutan NestJS). Fondasi bersama untuk keduanya, roadmap
 lengkap beginner sampai senior termasuk database, Docker, dan CI/CD.
 
-Fase BE-DOK-1: 10 course fundamental (Cara Kerja Web dan HTTP, Git
-dan Terminal, Database dan SQL dari Nol, Desain REST API, Go dari
-Nol, Go Lanjutan dan Concurrency, HTTP API dengan Gin, TypeScript
-dari Nol, Node.js Dasar, NestJS dari Nol), total 80 lesson, kini
-punya seksi Dokumentasi sebelum latihan: definisi dan kapan dipakai,
-sintaks, tabel parameter/opsi/properti, nilai balik atau hasil,
-contoh lengkap plus output, error umum dan cara memperbaikinya,
-catatan penting, dan tautan dokumentasi resmi spesifik topik (MDN,
-git-scm, PostgreSQL, go.dev, pkg.go.dev, Gin, TypeScript, Node.js,
-NestJS). Materi parafrase original Bahasa Indonesia. Course Backend
-lain yang sudah jadi belum didokumentasikan fase ini dan tetap
-berfungsi seperti sebelumnya; fase berikutnya mendokumentasikan
-sisanya dan menyelesaikan 4 course Segera dengan standar yang sama.
+Seluruh Backend kini terdokumentasi. Fase BE-DOK-1 mendokumentasikan
+10 course fundamental (80 lesson), lalu fase BE-DOK-2
+mendokumentasikan 12 course berikutnya (96 lesson) dan membangun
+4 course terakhir langsung dengan standar yang sama (32 lesson).
+Total 26 dari 26 course jadi dan 208 dari 208 lesson punya seksi
+Dokumentasi sebelum latihan: definisi dan kapan dipakai, sintaks,
+tabel parameter/opsi/properti, nilai balik atau hasil, contoh
+lengkap plus output, error umum dan cara memperbaikinya, catatan
+penting, dan tautan dokumentasi resmi spesifik topik (MDN, git-scm,
+PostgreSQL, Redis, go.dev, pkg.go.dev, Gin, TypeScript, Node.js,
+NestJS, Prisma, Jest, Docker, GitHub Actions, Prometheus, Grafana,
+OpenTelemetry, RabbitMQ, Kafka). Materi parafrase original Bahasa
+Indonesia.
 
-Fase BE-1 sampai BE-5 yang sudah jadi dan bisa dikerjakan, total
-22 course, masing-masing 8 lesson plus ujian praktik dan sertifikat:
+Seluruh 26 course sudah jadi dan bisa dikerjakan, masing-masing
+8 lesson plus ujian praktik dan sertifikat:
 
 - Cara Kerja Web dan HTTP
 - Git dan Terminal
@@ -65,10 +65,16 @@ Fase BE-1 sampai BE-5 yang sudah jadi dan bisa dikerjakan, total
   locking, normalisasi, cache-aside, invalidasi, rate limiting, antrean)
 - Docker dari Nol (image dan container, Dockerfile multi-stage Go dan
   NestJS, Compose app plus PostgreSQL dan Redis, volume, healthcheck)
-
-Course roadmap berikutnya (CI/CD GitHub Actions, deploy dan
-observability, microservices dan message queue, system design)
-ditandai Segera di katalog dan dibangun per fase.
+- CI/CD GitHub Actions (trigger, matrix, cache, service container
+  PostgreSQL, secret, build dan push image, deploy bergerbang)
+- Deploy dan Observability (strategi deploy, migration
+  expand-contract, log terstruktur, Prometheus, Grafana RED, tracing
+  OpenTelemetry, alert dan runbook)
+- Microservices dan Message Queue (batas service, RabbitMQ, ack dan
+  DLQ, Kafka, outbox, saga, API gateway)
+- System Design untuk Backend (estimasi kapasitas, load balancer,
+  caching berlapis, scaling database, antrean, konsistensi, studi
+  desain lengkap)
 Latihan TypeScript dan JavaScript dijalankan sungguhan di browser
 lewat Web Worker terisolasi dan outputnya dicek. Latihan Go, SQL,
 HTTP, Git, dan JSON dicek otomatis dengan pola toleran spasi, plus
@@ -98,7 +104,8 @@ Tidak ada server dan tidak ada data yang dikirim ke mana pun.
   logo rubah soloco
 - Switch jalur di logo: Keamanan Siber dan Backend Developer
 - Jalur Backend full latihan ngoding, pilih Go atau TypeScript,
-  roadmap beginner sampai senior dengan course Segera
+  roadmap beginner sampai senior 26 course dan 208 lesson semuanya
+  terdokumentasi lengkap
 
 ## Teknologi
 
@@ -169,8 +176,11 @@ src/
     backend-be5.ts   Materi Backend Fase BE-5 (Proyek Akhir Go,
                      Proyek Akhir NestJS, Database Lanjutan dan
                      Redis, Docker dari Nol)
+    backend-be6.ts   Materi Backend Fase BE-DOK-2 (CI/CD GitHub
+                     Actions, Deploy dan Observability,
+                     Microservices dan Message Queue, System Design)
     backend-docs-*.ts Dokumentasi lengkap per lesson Fase BE-DOK-1
-                     (fondasi, Go, TypeScript; 10 course, 80 lesson)
+                     dan BE-DOK-2 (seluruh 26 course, 208 lesson)
     backend-store.tsx State jalur, bahasa, dan progress Backend
     code-runner.ts   Strip tipe TypeScript dan pemeriksa latihan
     store.tsx        State progress cybersec dan localStorage
@@ -186,6 +196,6 @@ di Batch 9: seluruh 721 lesson adalah deep lesson. Pola berkas
 cara menambah materi tanpa mengubah ID course dan format progress.
 
 Jalur Backend dibangun per fase mengikuti ROADMAP di
-`src/lib/backend-data.ts`: course dengan `ready: false` tampil
-sebagai Segera, dan menjadi bisa dikerjakan setelah materinya
-ditambahkan sebagai BeCourse di BE_COURSES.
+`src/lib/backend-data.ts` dan kini tuntas: seluruh 26 course
+`ready: true`, masing-masing BeCourse di BE_COURSES dengan seksi
+Dokumentasi di tiap lesson-nya.

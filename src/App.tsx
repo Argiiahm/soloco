@@ -468,7 +468,7 @@ function AppSidebar({ hash }: { hash: string }) {
       <SidebarFooter>
         <p className="px-2 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
           {track === "backend"
-            ? "Fondasi dan course bahasa pilihanmu sudah bisa dikerjakan. Progress Backend tersimpan terpisah di browser ini."
+            ? "Seluruh 26 course Backend sudah jadi dan terdokumentasi. Progress Backend tersimpan terpisah di browser ini."
             : "90 course terbuka semua. Progress tersimpan di browser ini."}
         </p>
       </SidebarFooter>

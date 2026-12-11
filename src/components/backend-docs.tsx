@@ -25,13 +25,20 @@ function DocsTable({
   baris: string[][]
   monoFirst?: boolean
 }) {
+  const lebar =
+    kolom.length >= 3 ? ["30%", "35%", "35%"] : ["38%", "62%"]
   return (
     <div className="mt-3 overflow-hidden rounded-lg border">
-      <table className="w-full text-sm">
+      <table className="w-full table-fixed text-sm">
+        <colgroup>
+          {kolom.map((k, i) => (
+            <col key={k} style={{ width: lebar[i] }} />
+          ))}
+        </colgroup>
         <thead>
           <tr className="bg-muted/60 text-left">
             {kolom.map((k) => (
-              <th key={k} className="px-3 py-2 font-medium">
+              <th key={k} className="px-3 py-2 font-medium break-words">
                 {k}
               </th>
             ))}
@@ -46,7 +53,7 @@ function DocsTable({
                   className={
                     "px-3 py-2 align-top break-words " +
                     (j === 0 && monoFirst
-                      ? "w-[32%] font-mono text-[13px] break-all"
+                      ? "font-mono text-[13px] break-all"
                       : "leading-relaxed")
                   }
                 >
