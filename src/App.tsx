@@ -240,7 +240,7 @@ const TRACKS: {
   title: string
   desc: string
   subtitle: string
-  icon: any
+  icon: React.ComponentProps<typeof HugeiconsIcon>["icon"]
 }[] = [
   {
     id: "cybersec",

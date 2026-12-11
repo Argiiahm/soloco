@@ -71,7 +71,7 @@ export const GROUP_ICON: Record<BeGroup, any> = {
   lanjut: ContainerIcon,
 }
 
-const COURSE_ICON: Record<string, any> = {
+const COURSE_ICON: Record<string, React.ComponentProps<typeof HugeiconsIcon>["icon"]> = {
   "web-http": Globe02Icon,
   "git-terminal": GitBranchIcon,
   "database-sql": Database01Icon,

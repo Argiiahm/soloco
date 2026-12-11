@@ -38,7 +38,7 @@ export function stripTypes(code: string): string {
 export function checkCode(exercise: BeExercise, code: string) {
   const normalized = code.replace(/\r\n/g, "\n")
   return (exercise.checks || []).map((c) => {
-    let ok = false
+    let ok: boolean
     try {
       ok = new RegExp(c.pattern, c.flags || "").test(normalized)
     } catch {
