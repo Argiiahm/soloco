@@ -6,6 +6,7 @@ import { DEEP3, DCHAL3, R3, CREFS3 } from "./batch3"
 import { DEEP4, DCHAL4, R4, CREFS4 } from "./batch4"
 import { DEEP5, DCHAL5, R5, CREFS5 } from "./batch5"
 import { DEEP6, DCHAL6, R6, CREFS6 } from "./batch6"
+import { DEEP7, DCHAL7, R7, CREFS7 } from "./batch7"
 var CATS={CORE:["Fondasi","#1a73e8"],NETWORK:["Jaringan","#188038"],WEB:["Web","#e37400"],APPSEC:["Keamanan Aplikasi","#9334e6"],SYSTEMS:["Sistem","#00838f"],ASSESS:["Pengujian","#c5221f"],IDENTITY:["Identitas","#b06000"],CLOUD:["Cloud","#039be5"],ARCH:["Arsitektur","#5f6368"],GRC:["GRC","#7b1fa2"],CRYPTO:["Kriptografi","#ad1457"],DEFENSE:["Pertahanan","#2e7d32"],CAREER:["Karier","#ef6c00"]};
 var RAW=[
 ["Cybersecurity Fundamentals","CORE",1,"Classify","CIA Triad|Asset|Threat|Vulnerability|Risk|Attack Surface|Defense in Depth|Least Privilege|Security Control"],
@@ -1642,6 +1643,11 @@ Object.assign(R, R6)
 for (const id in CREFS6) CREFS[id] = CREFS6[id].map((k) => R[k])
 Object.assign(DEEP, DEEP6)
 Object.assign(DCHAL, DCHAL6)
+/* Gabungan Batch 7: materi course 61-70, challenge spesifik, referensi resmi */
+Object.assign(R, R7)
+for (const id in CREFS7) CREFS[id] = CREFS7[id].map((k) => R[k])
+Object.assign(DEEP, DEEP7)
+Object.assign(DCHAL, DCHAL7)
 
 export type CourseData = {
   id: number
