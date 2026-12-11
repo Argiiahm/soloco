@@ -1,7 +1,14 @@
-/* Data jalur Backend Developer (Fase BE-1).
+/* Data jalur Backend Developer (Fase BE-1 dan BE-2).
    Gaya W3Schools: teori pendek, contoh kode, latihan ngoding tiap lesson.
    Course yang belum dibangun materinya ada di ROADMAP dengan ready=false
-   dan ditandai "Segera" di katalog. */
+   dan ditandai "Segera" di katalog. Materi BE-2 ada di backend-be2.ts. */
+
+import {
+  GO_GIN_API,
+  GO_LANJUTAN,
+  NESTJS_DARI_NOL,
+  NODE_DASAR,
+} from "./backend-be2"
 
 export type BeGroup = "fondasi" | "go" | "ts" | "lanjut"
 export type BeLang = "go" | "ts"
@@ -71,16 +78,16 @@ export const ROADMAP: RoadmapItem[] = [
   { slug: "database-sql", title: "Database dan SQL dari Nol", group: "fondasi", level: "Pemula", desc: "PostgreSQL dari nol: tabel, INSERT, SELECT, JOIN, dan agregasi.", ready: true },
   { slug: "desain-rest-api", title: "Desain REST API", group: "fondasi", level: "Dasar", desc: "Resource, CRUD, format response dan error, pagination, versioning, auth header.", ready: true },
   { slug: "go-dari-nol", title: "Go dari Nol", group: "go", level: "Pemula", desc: "Sintaks Go: variabel, kontrol alur, function, slice, map, struct, method.", ready: true },
-  { slug: "go-lanjutan", title: "Go Lanjutan dan Concurrency", group: "go", level: "Menengah", desc: "Interface, error handling, goroutine, channel, context, dan package.", ready: false },
-  { slug: "go-gin-api", title: "HTTP API dengan Gin", group: "go", level: "Menengah", desc: "Routing, handler, binding JSON, validasi, dan middleware dengan Gin.", ready: false },
+  { slug: "go-lanjutan", title: "Go Lanjutan dan Concurrency", group: "go", level: "Menengah", desc: "Interface, error handling, goroutine, channel, context, dan package.", ready: true },
+  { slug: "go-gin-api", title: "HTTP API dengan Gin", group: "go", level: "Menengah", desc: "Routing, handler, binding JSON, validasi, dan middleware dengan Gin.", ready: true },
   { slug: "go-database", title: "Database dengan Go", group: "go", level: "Menengah", desc: "database/sql, pgx, query aman, transaksi, dan migrasi.", ready: false },
   { slug: "go-auth", title: "Auth dan Keamanan API Go", group: "go", level: "Lanjutan", desc: "Hash password, JWT, refresh token, rate limit, dan header keamanan.", ready: false },
   { slug: "go-testing", title: "Testing Go", group: "go", level: "Lanjutan", desc: "Unit test, table test, mock, dan test HTTP handler.", ready: false },
   { slug: "go-arsitektur", title: "Arsitektur Go", group: "go", level: "Ahli", desc: "Clean architecture, dependency injection manual, dan struktur proyek besar.", ready: false },
   { slug: "go-proyek-akhir", title: "Proyek Akhir Go", group: "go", level: "Ahli", desc: "Bangun API lengkap dengan Gin dan PostgreSQL sampai siap deploy.", ready: false },
   { slug: "typescript-dari-nol", title: "TypeScript dari Nol", group: "ts", level: "Pemula", desc: "Tipe, function, array, interface, union, async, class, dan generics. Kode jalan langsung di browser.", ready: true },
-  { slug: "node-dasar", title: "Node.js Dasar", group: "ts", level: "Dasar", desc: "Runtime Node, module, fs, path, env, dan HTTP server bawaan.", ready: false },
-  { slug: "nestjs-dari-nol", title: "NestJS dari Nol", group: "ts", level: "Menengah", desc: "Module, controller, service, DTO, pipe, dan guard di NestJS.", ready: false },
+  { slug: "node-dasar", title: "Node.js Dasar", group: "ts", level: "Dasar", desc: "Runtime Node, module, fs, path, env, dan HTTP server bawaan.", ready: true },
+  { slug: "nestjs-dari-nol", title: "NestJS dari Nol", group: "ts", level: "Menengah", desc: "Module, controller, service, DTO, pipe, dan guard di NestJS.", ready: true },
   { slug: "nestjs-database", title: "NestJS Database dan Prisma", group: "ts", level: "Menengah", desc: "Prisma schema, migrasi, relasi, dan query dari service NestJS.", ready: false },
   { slug: "nestjs-auth", title: "Auth NestJS", group: "ts", level: "Lanjutan", desc: "JWT, guard, strategi Passport, dan role based access.", ready: false },
   { slug: "nestjs-testing", title: "Testing NestJS", group: "ts", level: "Lanjutan", desc: "Unit test service, e2e test, dan mock provider.", ready: false },
@@ -1657,7 +1664,11 @@ export const BE_COURSES: BeCourse[] = [
   DATABASE_SQL,
   DESAIN_REST,
   GO_DARI_NOL,
+  GO_LANJUTAN,
+  GO_GIN_API,
   TS_DARI_NOL,
+  NODE_DASAR,
+  NESTJS_DARI_NOL,
 ]
 
 export function beCourse(slug: string) {

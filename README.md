@@ -22,18 +22,22 @@ lanjutan Gin) atau TypeScript (framework lanjutan NestJS). Fondasi
 bersama untuk keduanya, roadmap lengkap beginner sampai senior
 termasuk database, Docker, dan CI/CD.
 
-Fase BE-1 yang sudah jadi dan bisa dikerjakan, masing-masing
-8 lesson plus ujian praktik dan sertifikat:
+Fase BE-1 dan BE-2 yang sudah jadi dan bisa dikerjakan, total
+10 course, masing-masing 8 lesson plus ujian praktik dan sertifikat:
 
 - Cara Kerja Web dan HTTP
 - Git dan Terminal
 - Database dan SQL dari Nol (PostgreSQL)
 - Desain REST API
 - Go dari Nol
+- Go Lanjutan dan Concurrency
+- HTTP API dengan Gin
 - TypeScript dari Nol
+- Node.js Dasar
+- NestJS dari Nol
 
-Course roadmap berikutnya (Go Lanjutan, Gin, NestJS, Docker, CI/CD,
-dan seterusnya) ditandai Segera di katalog dan dibangun per fase.
+Course roadmap berikutnya (database lanjutan, auth, testing, Docker,
+CI/CD, dan seterusnya) ditandai Segera di katalog dan dibangun per fase.
 Latihan TypeScript dan JavaScript dijalankan sungguhan di browser
 lewat Web Worker terisolasi dan outputnya dicek. Latihan Go, SQL,
 HTTP, Git, dan JSON dicek otomatis dengan pola toleran spasi, plus
@@ -122,6 +126,8 @@ src/
     batch8.ts        Materi mendalam course 71-80
     batch9.ts        Materi mendalam course 81-90 (batch terakhir)
     backend-data.ts  Roadmap dan materi jalur Backend (Fase BE-1)
+    backend-be2.ts   Materi Backend Fase BE-2 (Go Lanjutan, Gin,
+                     Node.js Dasar, NestJS dari Nol)
     backend-store.tsx State jalur, bahasa, dan progress Backend
     code-runner.ts   Strip tipe TypeScript dan pemeriksa latihan
     store.tsx        State progress cybersec dan localStorage
