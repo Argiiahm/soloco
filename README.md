@@ -22,8 +22,8 @@ lanjutan Gin) atau TypeScript (framework lanjutan NestJS). Fondasi
 bersama untuk keduanya, roadmap lengkap beginner sampai senior
 termasuk database, Docker, dan CI/CD.
 
-Fase BE-1 sampai BE-4 yang sudah jadi dan bisa dikerjakan, total
-18 course, masing-masing 8 lesson plus ujian praktik dan sertifikat:
+Fase BE-1 sampai BE-5 yang sudah jadi dan bisa dikerjakan, total
+22 course, masing-masing 8 lesson plus ujian praktik dan sertifikat:
 
 - Cara Kerja Web dan HTTP
 - Git dan Terminal
@@ -43,10 +43,18 @@ Fase BE-1 sampai BE-4 yang sudah jadi dan bisa dikerjakan, total
 - Arsitektur Go (layered, DI manual, graceful shutdown, slog)
 - Testing NestJS (Jest, mock provider, e2e supertest, guard, pipe)
 - Arsitektur NestJS (module, custom provider, interceptor, middleware, event)
+- Proyek Akhir Go (API katalog dan pesanan Gin dan PostgreSQL, JWT dan
+  role, pagination, transaksi stok, testing, README portofolio)
+- Proyek Akhir NestJS (API katalog dan pesanan NestJS dan Prisma, JWT
+  dan role guard, pagination, transaksi, testing e2e, README portofolio)
+- Database Lanjutan dan Redis (index dan EXPLAIN, N+1, transaksi dan
+  locking, normalisasi, cache-aside, invalidasi, rate limiting, antrean)
+- Docker dari Nol (image dan container, Dockerfile multi-stage Go dan
+  NestJS, Compose app plus PostgreSQL dan Redis, volume, healthcheck)
 
-Course roadmap berikutnya (proyek akhir per bahasa, database lanjutan
-dan Redis, Docker, CI/CD, dan seterusnya) ditandai Segera di katalog dan
-dibangun per fase.
+Course roadmap berikutnya (CI/CD GitHub Actions, deploy dan
+observability, microservices dan message queue, system design)
+ditandai Segera di katalog dan dibangun per fase.
 Latihan TypeScript dan JavaScript dijalankan sungguhan di browser
 lewat Web Worker terisolasi dan outputnya dicek. Latihan Go, SQL,
 HTTP, Git, dan JSON dicek otomatis dengan pola toleran spasi, plus
@@ -144,6 +152,9 @@ src/
                      NestJS Prisma, Auth NestJS)
     backend-be4.ts   Materi Backend Fase BE-4 (Testing Go, Arsitektur
                      Go, Testing NestJS, Arsitektur NestJS)
+    backend-be5.ts   Materi Backend Fase BE-5 (Proyek Akhir Go,
+                     Proyek Akhir NestJS, Database Lanjutan dan
+                     Redis, Docker dari Nol)
     backend-store.tsx State jalur, bahasa, dan progress Backend
     code-runner.ts   Strip tipe TypeScript dan pemeriksa latihan
     store.tsx        State progress cybersec dan localStorage
