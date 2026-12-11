@@ -8,6 +8,7 @@ import { DEEP5, DCHAL5, R5, CREFS5 } from "./batch5"
 import { DEEP6, DCHAL6, R6, CREFS6 } from "./batch6"
 import { DEEP7, DCHAL7, R7, CREFS7 } from "./batch7"
 import { DEEP8, DCHAL8, R8, CREFS8 } from "./batch8"
+import { DEEP9, DCHAL9, R9, CREFS9 } from "./batch9"
 var CATS={CORE:["Fondasi","#1a73e8"],NETWORK:["Jaringan","#188038"],WEB:["Web","#e37400"],APPSEC:["Keamanan Aplikasi","#9334e6"],SYSTEMS:["Sistem","#00838f"],ASSESS:["Pengujian","#c5221f"],IDENTITY:["Identitas","#b06000"],CLOUD:["Cloud","#039be5"],ARCH:["Arsitektur","#5f6368"],GRC:["GRC","#7b1fa2"],CRYPTO:["Kriptografi","#ad1457"],DEFENSE:["Pertahanan","#2e7d32"],CAREER:["Karier","#ef6c00"]};
 var RAW=[
 ["Cybersecurity Fundamentals","CORE",1,"Classify","CIA Triad|Asset|Threat|Vulnerability|Risk|Attack Surface|Defense in Depth|Least Privilege|Security Control"],
@@ -1654,6 +1655,12 @@ Object.assign(R, R8)
 for (const id in CREFS8) CREFS[id] = CREFS8[id].map((k) => R[k])
 Object.assign(DEEP, DEEP8)
 Object.assign(DCHAL, DCHAL8)
+/* Gabungan Batch 9 (terakhir): materi course 81-90, challenge spesifik,
+   referensi resmi. Seluruh 721 lesson kini deep lesson. */
+Object.assign(R, R9)
+for (const id in CREFS9) CREFS[id] = CREFS9[id].map((k) => R[k])
+Object.assign(DEEP, DEEP9)
+Object.assign(DCHAL, DCHAL9)
 
 export type CourseData = {
   id: number
