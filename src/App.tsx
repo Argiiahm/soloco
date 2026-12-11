@@ -7,6 +7,10 @@ import {
   Award01Icon,
   Search01Icon,
   FireIcon,
+  Shield01Icon,
+  ServerStack01Icon,
+  ChevronDownIcon,
+  CheckmarkCircle02Icon,
 } from "@hugeicons/core-free-icons"
 import { COURSES, CATS } from "@/lib/data"
 import {
@@ -25,6 +29,29 @@ import { ChallengePage } from "@/pages/challenge"
 import { FinalPage } from "@/pages/final"
 import { ProgressPage } from "@/pages/progress"
 import { CertsPage } from "@/pages/certs"
+import {
+  BackendHomePage,
+  BackendCatalogPage,
+  BackendCoursePage,
+  BackendLessonPage,
+  BackendFinalPage,
+  BackendProgressPage,
+  BackendCertsPage,
+  GROUP_ICON,
+} from "@/pages/backend"
+import {
+  ROADMAP,
+  GROUP_LABEL,
+  beCourse,
+  type BeGroup,
+} from "@/lib/backend-data"
+import {
+  BackendProvider,
+  useBackend,
+  beXP,
+  beStreak,
+  type Track,
+} from "@/lib/backend-store"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
@@ -87,15 +114,46 @@ function useHashRoute() {
   return hash
 }
 
-function routePage(hash: string) {
+function routePage(hash: string, track: Track) {
   const [path, query] = hash.replace(/^#/, "").split("?")
   const seg = path.split("/").filter(Boolean)
   const params = new URLSearchParams(query || "")
-  if (seg.length === 0) return { page: <HomePage />, key: "home" }
+  if (seg.length === 0)
+    return track === "backend"
+      ? { page: <BackendHomePage />, key: "be-home" }
+      : { page: <HomePage />, key: "home" }
   if (seg[0] === "katalog")
+    return track === "backend"
+      ? {
+          page: (
+            <BackendCatalogPage
+              initialGroup={params.get("group") || undefined}
+            />
+          ),
+          key: `be-katalog-${params.get("group") || "all"}`,
+        }
+      : {
+          page: <CatalogPage initialCat={params.get("cat") || undefined} />,
+          key: "katalog",
+        }
+  if (seg[0] === "course" && beCourse(seg[1] || ""))
     return {
-      page: <CatalogPage initialCat={params.get("cat") || undefined} />,
-      key: "katalog",
+      page: <BackendCoursePage course={beCourse(seg[1])!} />,
+      key: `be-course-${seg[1]}`,
+    }
+  if (
+    seg[0] === "lesson" &&
+    beCourse(seg[1] || "") &&
+    beCourse(seg[1])!.lessons[+seg[2]] != null
+  )
+    return {
+      page: <BackendLessonPage course={beCourse(seg[1])!} idx={+seg[2]} />,
+      key: `be-lesson-${seg[1]}-${seg[2]}`,
+    }
+  if (seg[0] === "final" && beCourse(seg[1] || ""))
+    return {
+      page: <BackendFinalPage course={beCourse(seg[1])!} />,
+      key: `be-final-${seg[1]}`,
     }
   if (seg[0] === "course" && COURSES[+seg[1] - 1])
     return {
@@ -121,8 +179,14 @@ function routePage(hash: string) {
       page: <FinalPage course={COURSES[+seg[1] - 1]} />,
       key: `final-${seg[1]}`,
     }
-  if (seg[0] === "progress") return { page: <ProgressPage />, key: "progress" }
-  if (seg[0] === "sertifikat") return { page: <CertsPage />, key: "sertifikat" }
+  if (seg[0] === "progress")
+    return track === "backend"
+      ? { page: <BackendProgressPage />, key: "be-progress" }
+      : { page: <ProgressPage />, key: "progress" }
+  if (seg[0] === "sertifikat")
+    return track === "backend"
+      ? { page: <BackendCertsPage />, key: "be-sertifikat" }
+      : { page: <CertsPage />, key: "sertifikat" }
   return {
     page: (
       <div className="rounded-xl border border-dashed px-6 py-14 text-center">
@@ -171,10 +235,136 @@ const NAV = [
   },
 ]
 
+const TRACKS: {
+  id: Track
+  title: string
+  desc: string
+  subtitle: string
+  icon: any
+}[] = [
+  {
+    id: "cybersec",
+    title: "Keamanan Siber",
+    desc: "90 course, 721 lesson, field challenge",
+    subtitle: "Belajar Keamanan Siber",
+    icon: Shield01Icon,
+  },
+  {
+    id: "backend",
+    title: "Backend Developer",
+    desc: "Go atau TypeScript, full latihan ngoding",
+    subtitle: "Backend Developer",
+    icon: ServerStack01Icon,
+  },
+]
+
+/* Switch jalur belajar: klik logo + title membuka dropdown ke bawah.
+   Dipakai di sidebar desktop, sheet mobile, dan top bar mobile. */
+function TrackSwitcher({
+  variant,
+  onNavigate,
+}: {
+  variant: "sidebar" | "mobile"
+  onNavigate?: () => void
+}) {
+  const { track, setTrack } = useBackend()
+  const active = TRACKS.find((t) => t.id === track) || TRACKS[0]
+  const pick = (t: Track) => {
+    setTrack(t)
+    onNavigate?.()
+    location.hash = "#/"
+  }
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={`Jalur aktif ${active.title}. Klik untuk ganti jalur belajar`}
+          className={cn(
+            "flex items-center gap-3 rounded-md text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+            variant === "sidebar"
+              ? "w-full px-2 py-1.5 hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+              : "min-w-0 gap-2 px-1 py-1 hover:bg-muted"
+          )}
+        >
+          <img
+            src="assets/logo.svg"
+            alt="Logo soloco"
+            className={cn(
+              "shrink-0 rounded-full object-cover",
+              variant === "sidebar" ? "size-10 group-data-[collapsible=icon]:size-8" : "size-9"
+            )}
+          />
+          <span
+            className={cn(
+              "min-w-0 flex-1",
+              variant === "sidebar" && "group-data-[collapsible=icon]:hidden"
+            )}
+          >
+            <span className="block text-base leading-tight font-semibold tracking-tight">
+              soloco
+            </span>
+            {variant === "sidebar" && (
+              <span className="block truncate text-xs text-muted-foreground">
+                {active.subtitle}
+              </span>
+            )}
+          </span>
+          <HugeiconsIcon
+            icon={ChevronDownIcon}
+            strokeWidth={2}
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground",
+              variant === "sidebar" && "group-data-[collapsible=icon]:hidden"
+            )}
+          />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-72">
+        <DropdownMenuLabel>Pilih jalur belajar</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {TRACKS.map((t) => (
+          <DropdownMenuItem
+            key={t.id}
+            onSelect={() => pick(t.id)}
+            className="items-start gap-3 py-2.5"
+            aria-current={track === t.id ? "true" : undefined}
+          >
+            <HugeiconsIcon icon={t.icon} strokeWidth={2} className="mt-0.5 size-5" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium">{t.title}</span>
+              <span className="block text-xs text-muted-foreground">
+                {t.desc}
+              </span>
+            </span>
+            {track === t.id && (
+              <HugeiconsIcon
+                icon={CheckmarkCircle02Icon}
+                strokeWidth={2}
+                className="mt-0.5 size-5 text-emerald-600"
+              />
+            )}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 function AppSidebar({ hash }: { hash: string }) {
   const { state } = useProgress()
+  const { track, be } = useBackend()
   const { setOpenMobile } = useSidebar()
-  const certs = Object.keys(state.certs).length
+  const certs =
+    track === "backend"
+      ? Object.keys(be.certs).length
+      : Object.keys(state.certs).length
+  const catalogCount =
+    track === "backend"
+      ? ROADMAP.filter(
+          (r) => r.group === "fondasi" || r.group === "lanjut" || r.group === be.lang
+        ).length
+      : 90
   /* Sheet sidebar mobile wajib tertutup saat menu diklik; tanpa ini halaman
      berpindah di balik overlay blur dan terasa stuck tidak bisa diklik. */
   const closeMobile = () => setOpenMobile(false)
@@ -184,21 +374,7 @@ function AppSidebar({ hash }: { hash: string }) {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <a href="#/" onClick={closeMobile} className="flex items-center gap-3 px-2 py-1.5">
-          <img
-            src="assets/logo.svg"
-            alt="Logo soloco"
-            className="size-10 shrink-0 rounded-full object-cover"
-          />
-          <span className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <span className="block text-base leading-tight font-semibold tracking-tight">
-              soloco
-            </span>
-            <span className="block truncate text-xs text-muted-foreground">
-              Belajar Keamanan Siber
-            </span>
-          </span>
-        </a>
+        <TrackSwitcher variant="sidebar" onNavigate={closeMobile} />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -213,7 +389,9 @@ function AppSidebar({ hash }: { hash: string }) {
                       <span>{n.label}</span>
                     </a>
                   </SidebarMenuButton>
-                  {n.href === "#/katalog" && <SidebarMenuBadge>90</SidebarMenuBadge>}
+                  {n.href === "#/katalog" && (
+                    <SidebarMenuBadge>{catalogCount}</SidebarMenuBadge>
+                  )}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
@@ -240,10 +418,33 @@ function AppSidebar({ hash }: { hash: string }) {
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup>
-          <SidebarGroupLabel>Kategori</SidebarGroupLabel>
+          <SidebarGroupLabel>
+            {track === "backend" ? "Tahap Roadmap" : "Kategori"}
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {Object.keys(CATS).map((k) => (
+              {track === "backend"
+                ? (["fondasi", "go", "ts", "lanjut"] as BeGroup[]).map((g) => {
+                    const Icon = GROUP_ICON[g]
+                    return (
+                      <SidebarMenuItem key={g}>
+                        <SidebarMenuButton
+                          asChild
+                          isActive={hash === `#/katalog?group=${g}`}
+                          tooltip={GROUP_LABEL[g]}
+                        >
+                          <a href={`#/katalog?group=${g}`} onClick={closeMobile}>
+                            <HugeiconsIcon icon={Icon} strokeWidth={2} />
+                            <span>{GROUP_LABEL[g]}</span>
+                          </a>
+                        </SidebarMenuButton>
+                        <SidebarMenuBadge>
+                          {ROADMAP.filter((r) => r.group === g).length}
+                        </SidebarMenuBadge>
+                      </SidebarMenuItem>
+                    )
+                  })
+                : Object.keys(CATS).map((k) => (
                 <SidebarMenuItem key={k}>
                   <SidebarMenuButton
                     asChild
@@ -258,15 +459,17 @@ function AppSidebar({ hash }: { hash: string }) {
                   <SidebarMenuBadge>
                     {COURSES.filter((c) => c.cat === k).length}
                   </SidebarMenuBadge>
-                </SidebarMenuItem>
-              ))}
+                  </SidebarMenuItem>
+                ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
         <p className="px-2 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
-          90 course terbuka semua. Progress tersimpan di browser ini.
+          {track === "backend"
+            ? "Fondasi dan course bahasa pilihanmu sudah bisa dikerjakan. Progress Backend tersimpan terpisah di browser ini."
+            : "90 course terbuka semua. Progress tersimpan di browser ini."}
         </p>
       </SidebarFooter>
     </Sidebar>
@@ -281,6 +484,7 @@ function CommandSearch({
   setOpen: (v: boolean) => void
 }) {
   const [q, setQ] = React.useState("")
+  const { track, be } = useBackend()
   const results = React.useMemo(() => {
     const query = q.trim().toLowerCase()
     const pool = query
@@ -292,6 +496,20 @@ function CommandSearch({
       : COURSES.slice(0, 6)
     return pool.slice(0, 9)
   }, [q])
+  const beResults = React.useMemo(() => {
+    const query = q.trim().toLowerCase()
+    const pool = ROADMAP.filter(
+      (r) => r.group === "fondasi" || r.group === "lanjut" || r.group === be.lang
+    )
+    const filtered = query
+      ? pool.filter((r) =>
+          `${r.title} ${r.desc} ${GROUP_LABEL[r.group]}`
+            .toLowerCase()
+            .includes(query)
+        )
+      : pool.filter((r) => r.ready)
+    return filtered.slice(0, 9)
+  }, [q, be.lang])
 
   const go = (href: string) => {
     setOpen(false)
@@ -317,7 +535,26 @@ function CommandSearch({
           ))}
         </CommandGroup>
         <CommandGroup heading="Course">
-          {results.map((c) => (
+          {track === "backend"
+            ? beResults.map((r) => {
+                const Icon = GROUP_ICON[r.group]
+                return (
+                  <CommandItem
+                    key={r.slug}
+                    value={`${r.title} ${r.desc}`}
+                    onSelect={() =>
+                      go(r.ready ? `#/course/${r.slug}` : "#/katalog")
+                    }
+                  >
+                    <HugeiconsIcon icon={Icon} strokeWidth={2} className="size-4" />
+                    <span className="min-w-0 flex-1 truncate">{r.title}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {r.ready ? GROUP_LABEL[r.group] : "Segera"}
+                    </span>
+                  </CommandItem>
+                )
+              })
+            : results.map((c) => (
             <CommandItem
               key={c.id}
               value={`${c.title} ${c.topics.join(" ")}`}
@@ -325,9 +562,9 @@ function CommandSearch({
             >
               <CatIcon cat={c.cat} className="size-4" />
               <span className="min-w-0 flex-1 truncate">{c.title}</span>
-              <span className="text-xs text-muted-foreground">{CATS[c.cat][0]}</span>
-            </CommandItem>
-          ))}
+                <span className="text-xs text-muted-foreground">{CATS[c.cat][0]}</span>
+              </CommandItem>
+            ))}
         </CommandGroup>
       </CommandList>
     </CommandDialog>
@@ -336,8 +573,9 @@ function CommandSearch({
 
 function Header({ onSearch }: { onSearch: () => void }) {
   const { state } = useProgress()
-  const xp = totalXP(state)
-  const streak = streakOf(state)
+  const { track, be } = useBackend()
+  const xp = track === "backend" ? beXP(be) : totalXP(state)
+  const streak = track === "backend" ? beStreak(be) : streakOf(state)
   return (
     <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-background/95 px-3 backdrop-blur sm:px-4">
       <Tooltip>
@@ -346,16 +584,9 @@ function Header({ onSearch }: { onSearch: () => void }) {
         </TooltipTrigger>
         <TooltipContent>Sidebar</TooltipContent>
       </Tooltip>
-      <a href="#/" className="flex min-w-0 items-center gap-2 md:hidden">
-        <img
-          src="assets/logo.svg"
-          alt="Logo soloco"
-          className="size-9 shrink-0 rounded-full object-cover"
-        />
-        <span className="truncate text-base font-semibold tracking-tight">
-          soloco
-        </span>
-      </a>
+      <div className="min-w-0 md:hidden">
+        <TrackSwitcher variant="mobile" />
+      </div>
       <button
         type="button"
         onClick={onSearch}
@@ -407,7 +638,9 @@ function Header({ onSearch }: { onSearch: () => void }) {
             <DropdownMenuLabel>
               <span className="block font-semibold tracking-tight">soloco</span>
               <span className="block text-xs font-normal text-muted-foreground">
-                Belajar Keamanan Siber
+                {track === "backend"
+                  ? "Backend Developer"
+                  : "Belajar Keamanan Siber"}
               </span>
               <span className="block text-xs font-normal text-muted-foreground">
                 {xp.toLocaleString("id-ID")} XP . Rank {rankOf(xp)} . Streak {streak}{" "}
@@ -471,6 +704,24 @@ function BottomNav({ hash }: { hash: string }) {
 
 function Shell() {
   const hash = useHashRoute()
+  const { track, setTrack } = useBackend()
+
+  /* Alamat course menentukan jalur: slug Backend atau nomor cybersec.
+     Ini membuat tautan langsung dan reload tetap di jalur yang benar. */
+  React.useEffect(() => {
+    const seg = hash.replace(/^#/, "").split("?")[0].split("/").filter(Boolean)
+    if (
+      (seg[0] === "course" || seg[0] === "lesson" || seg[0] === "final") &&
+      seg[1]
+    ) {
+      if (beCourse(seg[1])) {
+        if (track !== "backend") setTrack("backend")
+      } else if (/^\d+$/.test(seg[1]) && track !== "cybersec") {
+        setTrack("cybersec")
+      }
+    }
+    if (seg[0] === "challenge" && track !== "cybersec") setTrack("cybersec")
+  }, [hash, track, setTrack])
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [ready, setReady] = React.useState(false)
 
@@ -486,7 +737,7 @@ function Shell() {
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
-  const { page, key } = routePage(hash)
+  const { page, key } = routePage(hash, track)
 
   return (
     <SidebarProvider>
@@ -510,9 +761,9 @@ function Shell() {
         </main>
         <footer className="border-t px-4 py-6 pb-24 text-sm text-muted-foreground sm:px-6 md:pb-6">
           <p className="mx-auto max-w-7xl">
-            Materi ditulis ulang dalam Bahasa Indonesia berdasarkan sumber resmi
-            seperti NIST, OWASP, CISA, MITRE ATT&amp;CK, dan IETF. 90 course, 721
-            lesson, 90 field challenge, 90 final assessment.
+            {track === "backend"
+              ? "Jalur Backend Developer: fondasi bersama, Go dengan Gin, TypeScript dengan NestJS, database, Docker, dan CI/CD. Materi Bahasa Indonesia berdasarkan dokumentasi resmi MDN, Git, PostgreSQL, go.dev, dan TypeScript."
+              : "Materi ditulis ulang dalam Bahasa Indonesia berdasarkan sumber resmi seperti NIST, OWASP, CISA, MITRE ATT&CK, dan IETF. 90 course, 721 lesson, 90 field challenge, 90 final assessment."}
           </p>
         </footer>
       </SidebarInset>
@@ -526,9 +777,11 @@ function Shell() {
 export default function App() {
   return (
     <ProgressProvider>
-      <TooltipProvider>
-        <Shell />
-      </TooltipProvider>
+      <BackendProvider>
+        <TooltipProvider>
+          <Shell />
+        </TooltipProvider>
+      </BackendProvider>
     </ProgressProvider>
   )
 }

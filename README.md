@@ -1,16 +1,50 @@
 # soloco
 
-Belajar Keamanan Siber dalam Bahasa Indonesia: 90 course, 721 lesson,
-field challenge interaktif, final assessment, dan sertifikat. Materi
-ditulis original dalam Bahasa Indonesia berdasarkan sumber resmi
-(NIST, OWASP, CISA, MITRE ATT&CK, RFC, FIRST CVSS, dan lainnya),
-dengan referensi di tiap course. Materi pentest dan CTF bersifat
-edukasi defensif dan lab legal: izin tertulis, scope, dan etika
-selalu ditekankan.
+Platform belajar Bahasa Indonesia dengan dua jalur. Klik logo soloco
+di navbar atau sidebar untuk membuka dropdown switch jalur:
+Keamanan Siber atau Backend Developer. Dashboard, katalog, progress,
+dan sertifikat terpisah per jalur, pilihan jalur terakhir disimpan.
 
-Progress belajar (XP, streak, badge, sertifikat) tersimpan lokal di
-browser lewat localStorage kunci `bks-progress-v1`. Tidak ada backend
-dan tidak ada data yang dikirim ke server.
+## Jalur Keamanan Siber
+
+90 course, 721 lesson, field challenge interaktif, final assessment,
+dan sertifikat. Materi ditulis original dalam Bahasa Indonesia
+berdasarkan sumber resmi (NIST, OWASP, CISA, MITRE ATT&CK, RFC,
+FIRST CVSS, dan lainnya), dengan referensi di tiap course. Materi
+pentest dan CTF bersifat edukasi defensif dan lab legal: izin
+tertulis, scope, dan etika selalu ditekankan.
+
+## Jalur Backend Developer
+
+Belajar backend gaya W3Schools: teori pendek, contoh kode, lalu
+latihan ngoding langsung di halaman. Pilih bahasa Go (framework
+lanjutan Gin) atau TypeScript (framework lanjutan NestJS). Fondasi
+bersama untuk keduanya, roadmap lengkap beginner sampai senior
+termasuk database, Docker, dan CI/CD.
+
+Fase BE-1 yang sudah jadi dan bisa dikerjakan, masing-masing
+8 lesson plus ujian praktik dan sertifikat:
+
+- Cara Kerja Web dan HTTP
+- Git dan Terminal
+- Database dan SQL dari Nol (PostgreSQL)
+- Desain REST API
+- Go dari Nol
+- TypeScript dari Nol
+
+Course roadmap berikutnya (Go Lanjutan, Gin, NestJS, Docker, CI/CD,
+dan seterusnya) ditandai Segera di katalog dan dibangun per fase.
+Latihan TypeScript dan JavaScript dijalankan sungguhan di browser
+lewat Web Worker terisolasi dan outputnya dicek. Latihan Go, SQL,
+HTTP, Git, dan JSON dicek otomatis dengan pola toleran spasi, plus
+instruksi menjalankan di komputer sendiri. Editor punya nomor baris,
+tombol Jalankan, Reset, Petunjuk, dan Lihat Solusi. Kode pengguna
+tersimpan per lesson.
+
+Progress belajar tersimpan lokal di browser: Keamanan Siber di
+localStorage kunci `bks-progress-v1`, Backend terpisah di
+`soloco-backend-progress-v1`, jalur terakhir di `soloco-track-v1`.
+Tidak ada server dan tidak ada data yang dikirim ke mana pun.
 
 ## Fitur
 
@@ -25,6 +59,9 @@ dan tidak ada data yang dikirim ke server.
 - Katalog dengan pencarian dan filter, command search Ctrl+K,
   sidebar desktop, bottom nav dan sheet mobile
 - Cover ilustrasi khas per kategori, logo rubah soloco
+- Switch jalur di logo: Keamanan Siber dan Backend Developer
+- Jalur Backend full latihan ngoding, pilih Go atau TypeScript,
+  roadmap beginner sampai senior dengan course Segera
 
 ## Teknologi
 
@@ -69,8 +106,10 @@ npm run preview
 src/
   App.tsx            Kerangka aplikasi, sidebar, navigasi
   pages/             Beranda, katalog, course, lesson, challenge,
-                     final, progress, sertifikat
-  components/        Komponen aplikasi dan ui/ (shadcn/ui)
+                     final, progress, sertifikat, backend (semua
+                     halaman jalur Backend Developer)
+  components/        Komponen aplikasi, mesin latihan ngoding
+                     code-exercise.tsx, dan ui/ (shadcn/ui)
   lib/
     data.ts          Data 90 course, mesin quiz/challenge/final,
                      materi Batch 1 (course 1-10)
@@ -82,14 +121,22 @@ src/
     batch7.ts        Materi mendalam course 61-70
     batch8.ts        Materi mendalam course 71-80
     batch9.ts        Materi mendalam course 81-90 (batch terakhir)
-    store.tsx        State progress dan localStorage
+    backend-data.ts  Roadmap dan materi jalur Backend (Fase BE-1)
+    backend-store.tsx State jalur, bahasa, dan progress Backend
+    code-runner.ts   Strip tipe TypeScript dan pemeriksa latihan
+    store.tsx        State progress cybersec dan localStorage
   hooks/             Hook pendukung (mis. deteksi mobile)
 public/assets/       Logo soloco
 scripts/extract.py   Ekstraksi data Batch 1 dari versi vanilla
 vanilla-index.html   Versi vanilla awal, sumber data Batch 1
 ```
 
-Pendalaman materi berjalan per batch 10 course dan tuntas di
-Batch 9: seluruh 721 lesson adalah deep lesson. Pola berkas
+Pendalaman materi cybersec berjalan per batch 10 course dan tuntas
+di Batch 9: seluruh 721 lesson adalah deep lesson. Pola berkas
 `batchN.ts` yang digabungkan di `src/lib/data.ts` tetap menjadi
 cara menambah materi tanpa mengubah ID course dan format progress.
+
+Jalur Backend dibangun per fase mengikuti ROADMAP di
+`src/lib/backend-data.ts`: course dengan `ready: false` tampil
+sebagai Segera, dan menjadi bisa dikerjakan setelah materinya
+ditambahkan sebagai BeCourse di BE_COURSES.
