@@ -1,8 +1,8 @@
-/* Data jalur Backend Developer (Fase BE-1 sampai BE-3).
+/* Data jalur Backend Developer (Fase BE-1 sampai BE-4).
    Gaya W3Schools: teori pendek, contoh kode, latihan ngoding tiap lesson.
    Course yang belum dibangun materinya ada di ROADMAP dengan ready=false
    dan ditandai "Segera" di katalog. Materi BE-2 ada di backend-be2.ts,
-   materi BE-3 ada di backend-be3.ts. */
+   materi BE-3 ada di backend-be3.ts, materi BE-4 ada di backend-be4.ts. */
 
 import {
   GO_GIN_API,
@@ -16,6 +16,12 @@ import {
   NESTJS_AUTH,
   NESTJS_DATABASE,
 } from "./backend-be3"
+import {
+  GO_ARSITEKTUR,
+  GO_TESTING,
+  NESTJS_ARSITEKTUR,
+  NESTJS_TESTING,
+} from "./backend-be4"
 
 export type BeGroup = "fondasi" | "go" | "ts" | "lanjut"
 export type BeLang = "go" | "ts"
@@ -89,16 +95,16 @@ export const ROADMAP: RoadmapItem[] = [
   { slug: "go-gin-api", title: "HTTP API dengan Gin", group: "go", level: "Menengah", desc: "Routing, handler, binding JSON, validasi, dan middleware dengan Gin.", ready: true },
   { slug: "go-database", title: "Database dengan Go", group: "go", level: "Menengah", desc: "database/sql, pgx, query aman, transaksi, dan migrasi.", ready: true },
   { slug: "go-auth", title: "Auth dan Keamanan API Go", group: "go", level: "Lanjutan", desc: "Hash password, JWT, refresh token, rate limit, dan header keamanan.", ready: true },
-  { slug: "go-testing", title: "Testing Go", group: "go", level: "Lanjutan", desc: "Unit test, table test, mock, dan test HTTP handler.", ready: false },
-  { slug: "go-arsitektur", title: "Arsitektur Go", group: "go", level: "Ahli", desc: "Clean architecture, dependency injection manual, dan struktur proyek besar.", ready: false },
+  { slug: "go-testing", title: "Testing Go", group: "go", level: "Lanjutan", desc: "Table-driven test, test handler Gin httptest, mock repository, benchmark, coverage, test integrasi aman.", ready: true },
+  { slug: "go-arsitektur", title: "Arsitektur Go", group: "go", level: "Ahli", desc: "Layered architecture, DI manual, konfigurasi, graceful shutdown, slog, dan domain bebas framework.", ready: true },
   { slug: "go-proyek-akhir", title: "Proyek Akhir Go", group: "go", level: "Ahli", desc: "Bangun API lengkap dengan Gin dan PostgreSQL sampai siap deploy.", ready: false },
   { slug: "typescript-dari-nol", title: "TypeScript dari Nol", group: "ts", level: "Pemula", desc: "Tipe, function, array, interface, union, async, class, dan generics. Kode jalan langsung di browser.", ready: true },
   { slug: "node-dasar", title: "Node.js Dasar", group: "ts", level: "Dasar", desc: "Runtime Node, module, fs, path, env, dan HTTP server bawaan.", ready: true },
   { slug: "nestjs-dari-nol", title: "NestJS dari Nol", group: "ts", level: "Menengah", desc: "Module, controller, service, DTO, pipe, dan guard di NestJS.", ready: true },
   { slug: "nestjs-database", title: "NestJS Database dan Prisma", group: "ts", level: "Menengah", desc: "Prisma schema, migrasi, relasi, dan query dari service NestJS.", ready: true },
   { slug: "nestjs-auth", title: "Auth NestJS", group: "ts", level: "Lanjutan", desc: "JWT, guard, strategi Passport, dan role based access.", ready: true },
-  { slug: "nestjs-testing", title: "Testing NestJS", group: "ts", level: "Lanjutan", desc: "Unit test service, e2e test, dan mock provider.", ready: false },
-  { slug: "nestjs-arsitektur", title: "Arsitektur NestJS", group: "ts", level: "Ahli", desc: "Modular monolith, clean architecture, dan pola untuk tim besar.", ready: false },
+  { slug: "nestjs-testing", title: "Testing NestJS", group: "ts", level: "Lanjutan", desc: "Jest unit test, mock provider, test controller, e2e supertest, guard, pipe, dan coverage.", ready: true },
+  { slug: "nestjs-arsitektur", title: "Arsitektur NestJS", group: "ts", level: "Ahli", desc: "Batas module, custom provider, interceptor, middleware, event, konfigurasi, dan logging.", ready: true },
   { slug: "nestjs-proyek-akhir", title: "Proyek Akhir NestJS", group: "ts", level: "Ahli", desc: "Bangun API lengkap NestJS dan Prisma sampai siap deploy.", ready: false },
   { slug: "database-lanjutan-redis", title: "Database Lanjutan dan Redis", group: "lanjut", level: "Lanjutan", desc: "Index, transaksi, locking, caching Redis, dan pola cache yang aman.", ready: false },
   { slug: "docker-dari-nol", title: "Docker dari Nol", group: "lanjut", level: "Menengah", desc: "Image, container, Dockerfile, volume, network, dan Docker Compose.", ready: false },
@@ -1675,11 +1681,15 @@ export const BE_COURSES: BeCourse[] = [
   GO_GIN_API,
   GO_DATABASE,
   GO_AUTH,
+  GO_TESTING,
+  GO_ARSITEKTUR,
   TS_DARI_NOL,
   NODE_DASAR,
   NESTJS_DARI_NOL,
   NESTJS_DATABASE,
   NESTJS_AUTH,
+  NESTJS_TESTING,
+  NESTJS_ARSITEKTUR,
 ]
 
 export function beCourse(slug: string) {
