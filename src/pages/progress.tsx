@@ -50,14 +50,14 @@ export function ProgressPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Progress saya</h1>
         <p className="mt-2 text-muted-foreground">
           Progress tersimpan di browser ini dan tetap ada setelah reload.
-          Studi kasus tersedia untuk course 1-30, course 31-90 menyusul.
+          Studi kasus tersedia untuk seluruh 90 course Keamanan Siber.
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Stat num={xp.toLocaleString("id-ID")} lbl={`Total XP, rank ${rankOf(xp)}`} />
           <Stat num={`${lessons} / 721`} lbl="Lesson selesai" />
           <Stat num={`${doneCourses} / 90`} lbl="Course selesai" />
           <Stat
-            num={`${cyberCasesDone} / 30`}
+            num={`${cyberCasesDone} / 90`}
             lbl={`Studi kasus selesai, +${cyberCasesDone * CASE_XP} XP`}
           />
           <Stat num={`${streakOf(state)} hari`} lbl="Streak belajar" />

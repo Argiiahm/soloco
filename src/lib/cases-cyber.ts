@@ -1,12 +1,17 @@
 import type { CaseStudy } from "./cases"
+import { CYBER_CASES_B } from "./cases-cyber-b"
+import { CYBER_CASES_C } from "./cases-cyber-c"
 
-/* Studi kasus jalur Keamanan Siber, Fase Studi Kasus 1: course 1-30.
-   Course 31-90 menyusul fase berikutnya dan ditampilkan jujur
-   sebagai Segera di halaman course. Semua organisasi dan angka
-   fiktif realistis konteks Indonesia; pembahasan defensif dan
-   referensi resmi memakai refs course masing-masing. */
+/* Studi kasus jalur Keamanan Siber: course 1-30 di file ini
+   (Fase Studi Kasus 1), course 31-60 di cases-cyber-b.ts
+   (Fase Studi Kasus 2), course 61-90 di cases-cyber-c.ts
+   (Fase Studi Kasus 3, penutup). Seluruh 90 course punya
+   studi kasus.
+   Semua organisasi dan angka fiktif realistis konteks Indonesia;
+   pembahasan defensif dan referensi resmi memakai refs course
+   masing-masing. */
 
-export const CYBER_CASES: Record<number, CaseStudy> = {
+const CYBER_CASES_A: Record<number, CaseStudy> = {
   1: {
     judul: "Audit pertama: semua orang admin, tidak ada yang tahu asetnya",
     org: "Perusahaan logistik fiktif di Bekasi, 60 karyawan",
@@ -3151,4 +3156,10 @@ Tidak ada kebutuhan menjangkau server keuangan dari VPN vendor.`,
       ],
     },
   },
+}
+
+export const CYBER_CASES: Record<number, CaseStudy> = {
+  ...CYBER_CASES_A,
+  ...CYBER_CASES_B,
+  ...CYBER_CASES_C,
 }

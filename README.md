@@ -89,8 +89,8 @@ Tidak ada server dan tidak ada data yang dikirim ke mana pun.
 
 ## Studi kasus
 
-Fase Studi Kasus 1 menambahkan studi kasus interaktif bertahap di
-kedua jalur. Setiap course mendapat satu studi kasus utama yang
+Fase Studi Kasus 1, 2, dan 3 (tuntas) menambahkan studi kasus interaktif
+bertahap di kedua jalur. Setiap course mendapat satu studi kasus utama yang
 tampil di halaman course (tab Studi Kasus di Keamanan Siber, seksi
 Studi Kasus di Backend): latar dan masalah konteks Indonesia
 (organisasi fiktif realistis), bukti berupa log/data/kode/tabel,
@@ -109,14 +109,21 @@ sertifikat.
   condition, cache basi dan stampede, container tidak mau start,
   pipeline CI gagal, antrean menumpuk dan pesan beracun, sampai
   system design flash sale UMKM.
-- Keamanan Siber: course 1-30 sudah punya studi kasus defensif,
-  misalnya audit fondasi, diagnosis DNS, SYN flood, exfiltrasi
-  lewat DNS, cookie tanpa flag, miner di server Linux, akun
-  layanan masuk Domain Admins, MFA fatigue, broken access control,
-  credential stuffing, SQL injection dan XSS di aplikasi sendiri,
-  CSRF, session fixation, BOLA API, bucket publik, sampai VPN
-  vendor. Course 31-90 menyusul pada fase berikutnya dan ditandai
-  jujur sebagai Segera di halaman course.
+- Keamanan Siber: seluruh 90 course punya studi kasus defensif.
+  Course 1-30 misalnya audit fondasi, diagnosis DNS, SYN flood,
+  exfiltrasi lewat DNS, MFA fatigue, SQL injection dan XSS di
+  aplikasi sendiri, BOLA API, bucket publik, sampai VPN vendor.
+  Course 31-60 (Fase Studi Kasus 2) misalnya alert EDR yang
+  tenggelam kebisingan, SIEM tanpa log kritis, ransomware double
+  extortion, akun layanan Domain Admin, evil twin Wi-Fi, DMARC,
+  bucket S3 publik, dependency confusion, GraphQL bersarang,
+  sampai OAuth implicit flow. Course 61-90 (Fase Studi Kasus 3,
+  penutup) misalnya sertifikat kedaluwarsa dan root CA online,
+  harvest now decrypt later, aturan deteksi tanpa pengujian,
+  chatbot LLM membocorkan data, ekstensi browser berizin luas,
+  tautan berbagi bisa ditebak, beaconing C2 di PCAP, MFA fatigue,
+  sampai kepemimpinan insiden ransomware. Dengan ini tidak ada lagi
+  label Segera untuk studi kasus di kedua jalur.
 
 ## Fitur
 
@@ -135,8 +142,8 @@ sertifikat.
   logo rubah soloco
 - Switch jalur di logo: Keamanan Siber dan Backend Developer
 - Studi kasus interaktif bertahap: 26 di Backend (semua course) dan
-  30 di Keamanan Siber (course 1-30; 31-90 menyusul), status
-  tersimpan terpisah dari progress lesson
+  90 di Keamanan Siber (semua course), status tersimpan terpisah
+  dari progress lesson
 - Jalur Backend full latihan ngoding, pilih Go atau TypeScript,
   roadmap beginner sampai senior 26 course dan 208 lesson semuanya
   terdokumentasi lengkap
@@ -220,6 +227,8 @@ src/
     cases.tsx        Tipe dan state studi kasus (soloco-cases-v1)
     cases-backend.ts 26 studi kasus Backend, satu per course
     cases-cyber.ts   30 studi kasus Keamanan Siber course 1-30
+    cases-cyber-b.ts 30 studi kasus Keamanan Siber course 31-60
+    cases-cyber-c.ts 30 studi kasus Keamanan Siber course 61-90
     code-runner.ts   Strip tipe TypeScript dan pemeriksa latihan
     store.tsx        State progress cybersec dan localStorage
   hooks/             Hook pendukung (mis. deteksi mobile)

@@ -359,7 +359,7 @@ export function CoursePage({ course }: { course: Course }) {
             caseKey={caseKeyCyber(course.id)}
             href={`#/studi-kasus/${course.id}`}
             study={CYBER_CASES[course.id]}
-            segeraNote={`Studi kasus course ${course.id} menyusul pada fase berikutnya. Saat ini course 1-30 sudah punya studi kasus interaktif; course 31-90 menyusul dengan standar yang sama.`}
+            segeraNote={`Studi kasus course ${course.id} sedang disiapkan.`}
           />
         </TabsContent>
         <TabsContent value="referensi" className="mt-4">

@@ -1,9 +1,9 @@
 import * as React from "react"
 
-/* Studi kasus (Fase Studi Kasus 1).
+/* Studi kasus (Fase Studi Kasus 1-3, tuntas).
    Satu studi kasus utama per course, dipakai kedua jalur:
-   Backend 26 course (kunci slug) dan Keamanan Siber course 1-30
-   (kunci nomor course); course 31-90 menyusul fase berikutnya.
+   Backend 26 course (kunci slug) dan Keamanan Siber 90 course
+   (kunci nomor course).
    Status selesai tersimpan terpisah di soloco-cases-v1 dan tidak
    mengubah progress lesson, challenge, final, maupun sertifikat. */
 

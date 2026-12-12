@@ -284,7 +284,7 @@ const TRACKS: {
   {
     id: "cybersec",
     title: "Keamanan Siber",
-    desc: "90 course, 721 lesson, studi kasus course 1-30",
+    desc: "90 course, 721 lesson, 90 studi kasus",
     subtitle: "Belajar Keamanan Siber",
     icon: Shield01Icon,
   },
@@ -508,7 +508,7 @@ function AppSidebar({ hash }: { hash: string }) {
         <p className="px-2 text-xs leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
           {track === "backend"
             ? "Seluruh 26 course Backend terdokumentasi dan punya studi kasus. Progress tersimpan terpisah di browser ini."
-            : "90 course terbuka semua, studi kasus course 1-30. Progress tersimpan di browser ini."}
+            : "90 course terbuka semua, 90 studi kasus interaktif. Progress tersimpan di browser ini."}
         </p>
       </SidebarFooter>
     </Sidebar>
@@ -805,7 +805,7 @@ function Shell() {
           <p className="mx-auto max-w-7xl">
             {track === "backend"
               ? "Jalur Backend Developer: fondasi bersama, Go dengan Gin, TypeScript dengan NestJS, database, Docker, dan CI/CD, plus 26 studi kasus interaktif. Materi Bahasa Indonesia berdasarkan dokumentasi resmi MDN, Git, PostgreSQL, go.dev, dan TypeScript."
-              : "Materi ditulis ulang dalam Bahasa Indonesia berdasarkan sumber resmi seperti NIST, OWASP, CISA, MITRE ATT&CK, dan IETF. 90 course, 721 lesson, 90 field challenge, 90 final assessment, dan studi kasus interaktif course 1-30."}
+              : "Materi ditulis ulang dalam Bahasa Indonesia berdasarkan sumber resmi seperti NIST, OWASP, CISA, MITRE ATT&CK, dan IETF. 90 course, 721 lesson, 90 field challenge, 90 final assessment, dan 90 studi kasus interaktif, satu per course."}
           </p>
         </footer>
       </SidebarInset>
