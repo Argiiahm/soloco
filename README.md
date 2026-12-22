@@ -256,10 +256,16 @@ urut proses, isi field yang mengubah hasil, perbaiki kode atau
 konfigurasi, keputusan operasional dengan konsekuensi), 3 langkah
 dari terbimbing sampai tantangan kecil, umpan balik seketika,
 petunjuk bertingkat, bintang 1-3 dan XP praktik. Keamanan Siber
-course 1-30 sudah terisi penuh, total 241 sesi praktik (Fase 1:
+course 1-40 sudah terisi penuh, total 321 sesi praktik (Fase 1:
 course 1-10, Fase 2: course 11-20, Fase 3: course 21-30 session,
 API, secure coding, JavaScript, cloud, container, DevSecOps,
-network, firewall, dan VPN). Course cybersec 31-90 dan Backend
+network, firewall, dan VPN, Fase 4: course 31-40 security
+monitoring, SIEM, log analysis, incident response, digital
+forensics, malware analysis fundamentals, threat intelligence,
+social engineering awareness, security architecture, dan zero
+trust; defensif lab legal, malware hanya analisis aman di lab
+terisolasi dan social engineering untuk kesadaran serta
+verifikasi). Course cybersec 41-90 dan Backend
 ditandai Praktik menyusul di UI; fase berikutnya
 mengisi per batch sampai seluruh 116 course, dan praktik Backend
 akan menyatu dengan latihan ngoding yang sudah ada. Status praktik

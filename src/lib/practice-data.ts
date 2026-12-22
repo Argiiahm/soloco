@@ -14,12 +14,18 @@ import { PRACTICE_CYBER_L } from "./practice-cyber-l"
 import { PRACTICE_CYBER_M } from "./practice-cyber-m"
 import { PRACTICE_CYBER_N } from "./practice-cyber-n"
 import { PRACTICE_CYBER_O } from "./practice-cyber-o"
+import { PRACTICE_CYBER_P } from "./practice-cyber-p"
+import { PRACTICE_CYBER_Q } from "./practice-cyber-q"
+import { PRACTICE_CYBER_R } from "./practice-cyber-r"
+import { PRACTICE_CYBER_S } from "./practice-cyber-s"
+import { PRACTICE_CYBER_T } from "./practice-cyber-t"
 
 /* Registri praktik learning-by-doing.
    Fase Praktik 1: Keamanan Siber course 1-10, seluruh 81 lesson.
    Fase Praktik 2: course 11-20, seluruh 80 lesson (total 161 sesi).
    Fase Praktik 3: course 21-30, seluruh 80 lesson (total 241 sesi).
-   Course cybersec 31-90 dan Backend menyusul per batch sampai
+   Fase Praktik 4: course 31-40, seluruh 80 lesson (total 321 sesi).
+   Course cybersec 41-90 dan Backend menyusul per batch sampai
    seluruh 116 course; UI menandainya jujur sebagai menyusul. */
 
 export const PRACTICE_CYBER: Record<number, PracticeSession[]> = {
@@ -38,6 +44,11 @@ export const PRACTICE_CYBER: Record<number, PracticeSession[]> = {
   ...PRACTICE_CYBER_M,
   ...PRACTICE_CYBER_N,
   ...PRACTICE_CYBER_O,
+  ...PRACTICE_CYBER_P,
+  ...PRACTICE_CYBER_Q,
+  ...PRACTICE_CYBER_R,
+  ...PRACTICE_CYBER_S,
+  ...PRACTICE_CYBER_T,
 }
 
 export function practiceForCyber(
