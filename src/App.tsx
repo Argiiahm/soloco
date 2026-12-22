@@ -21,6 +21,7 @@ import {
   caseKeyCyber,
 } from "@/lib/cases"
 import { CaseStudyPage } from "@/components/case-study"
+import { PracticeProvider } from "@/lib/practice"
 import {
   ProgressProvider,
   useProgress,
@@ -821,9 +822,11 @@ export default function App() {
     <ProgressProvider>
       <BackendProvider>
         <CasesProvider>
-          <TooltipProvider>
-            <Shell />
-          </TooltipProvider>
+          <PracticeProvider>
+            <TooltipProvider>
+              <Shell />
+            </TooltipProvider>
+          </PracticeProvider>
         </CasesProvider>
       </BackendProvider>
     </ProgressProvider>

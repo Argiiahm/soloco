@@ -246,3 +246,20 @@ Jalur Backend dibangun per fase mengikuti ROADMAP di
 `src/lib/backend-data.ts` dan kini tuntas: seluruh 26 course
 `ready: true`, masing-masing BeCourse di BE_COURSES dengan seksi
 Dokumentasi di tiap lesson-nya.
+
+## Praktik learning by doing
+
+Fase Praktik 1 selesai: mesin praktik bertahap dipakai kedua jalur
+dengan sesi per lesson berisi konteks kerja Indonesia, tujuan yang
+bisa diamati, workspace simulasi (terminal, tandai bukti log/tabel,
+urut proses, isi field yang mengubah hasil, perbaiki kode atau
+konfigurasi, keputusan operasional dengan konsekuensi), 3 langkah
+dari terbimbing sampai tantangan kecil, umpan balik seketika,
+petunjuk bertingkat, bintang 1-3 dan XP praktik. Keamanan Siber
+course 1-10 sudah terisi penuh, seluruh 81 lesson. Course cybersec
+11-90 dan Backend ditandai Praktik menyusul di UI; fase berikutnya
+mengisi per batch sampai seluruh 116 course, dan praktik Backend
+akan menyatu dengan latihan ngoding yang sudah ada. Status praktik
+tersimpan terpisah di soloco-practice-v1, bisa dilanjutkan setelah
+reload dan diulang untuk memperbaiki bintang, tanpa mengubah
+progress lesson, Backend, maupun studi kasus.

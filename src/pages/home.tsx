@@ -25,6 +25,8 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
+import { practiceXpTotal, usePractice } from "@/lib/practice"
+import { Hammer01Icon } from "@hugeicons/core-free-icons"
 
 function Stat({ num, lbl }: { num: string; lbl: string }) {
   return (
@@ -39,7 +41,10 @@ function Stat({ num, lbl }: { num: string; lbl: string }) {
 
 export function HomePage() {
   const { state } = useProgress()
-  const xp = totalXP(state)
+  const { practice } = usePractice()
+  const xp = totalXP(state) + practiceXpTotal(practice)
+  const praktikLanjut =
+    practice.last && !practice.done[practice.last.key] ? practice.last : null
   const lessonsDone = Object.keys(state.lessons).length
   const certs = Object.keys(state.certs).length
   const badges = BADGES.filter((b) => b[2](state)).length
@@ -136,6 +141,33 @@ export function HomePage() {
                   </a>
                 </Button>
               </div>
+            </div>
+          </Card>
+        </section>
+      )}
+
+      {praktikLanjut && (
+        <section>
+          <Card className="py-0">
+            <div className="flex flex-wrap items-center gap-4 p-5">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <HugeiconsIcon icon={Hammer01Icon} strokeWidth={2} className="size-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="font-semibold">Lanjutkan praktik</h2>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  {praktikLanjut.label}
+                  {practice.draft[praktikLanjut.key]
+                    ? ` . Berhenti di langkah ${practice.draft[praktikLanjut.key].step + 1} dari 3`
+                    : ""}
+                </p>
+              </div>
+              <Button asChild>
+                <a href={praktikLanjut.href}>
+                  <HugeiconsIcon icon={PlayIcon} strokeWidth={2} />
+                  Lanjutkan praktik
+                </a>
+              </Button>
             </div>
           </Card>
         </section>

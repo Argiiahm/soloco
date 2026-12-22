@@ -992,6 +992,13 @@ export function BackendLessonPage({
         {lesson.docs && <BackendDocs docs={lesson.docs} />}
       </article>
 
+      <p className="mt-5 rounded-xl border border-dashed px-4 py-3 text-sm text-muted-foreground">
+        Praktik learning by doing bertahap untuk jalur Backend menyusul dan
+        akan menyatu dengan latihan ngoding di bawah, bukan menjadi latihan
+        kedua yang membingungkan. Saat ini praktik bertahap tersedia penuh di
+        Keamanan Siber course 1-20.
+      </p>
+
       <div className="mt-5">
         <CodeExercise
           exercise={lesson.exercise}

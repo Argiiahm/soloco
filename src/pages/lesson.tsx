@@ -24,6 +24,9 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { QuizQuestions, grade, ResultAlert, type QuizResult } from "@/components/quiz"
+import { practiceForCyber } from "@/lib/practice-data"
+import { practiceKeyCyber } from "@/lib/practice"
+import { PracticeSection, PracticeComingSoon } from "@/components/practice"
 
 export function LessonPage({ course, idx }: { course: Course; idx: number }) {
   const { state, update } = useProgress()
@@ -136,6 +139,9 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
           </Badge>
           <Badge variant="outline">{diffLabel(course.diff)}</Badge>
           <Badge variant="outline">120 XP + quiz</Badge>
+          {practiceForCyber(course.id, idx) && (
+            <Badge variant="outline">Praktik 3 langkah</Badge>
+          )}
           {done && (
             <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
               <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={2} />
@@ -273,6 +279,19 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
           <p className="mt-3 leading-relaxed">{body.summary}</p>
         )}
       </article>
+
+      {practiceForCyber(course.id, idx) ? (
+        <PracticeSection
+          pkey={practiceKeyCyber(course.id, idx)}
+          session={practiceForCyber(course.id, idx)!}
+          label={`${course.title}: ${body.topic}`}
+          href={`#/lesson/${course.id}/${idx}`}
+        />
+      ) : (
+        <PracticeComingSoon
+          note={`Praktik learning by doing untuk course ${course.id} menyusul di fase berikutnya. Saat ini praktik bertahap tersedia penuh di course 1-20, dan materi serta quiz lesson ini tetap bisa dikerjakan seperti biasa.`}
+        />
+      )}
 
       <section
         aria-label="Quiz lesson"

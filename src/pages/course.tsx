@@ -22,6 +22,15 @@ import { CatIcon, CourseCover, StatusBadge } from "@/components/course-card"
 import { CYBER_CASES } from "@/lib/cases-cyber"
 import { useCases, caseKeyCyber } from "@/lib/cases"
 import { CaseStudyCard } from "@/components/case-study"
+import {
+  practiceAvailableCyber,
+  practiceForCyber,
+} from "@/lib/practice-data"
+import {
+  practiceCourseStats,
+  practiceKeyCyber,
+  usePractice,
+} from "@/lib/practice"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
@@ -95,6 +104,9 @@ function MissionRow({
 export function CoursePage({ course }: { course: Course }) {
   const { state, update } = useProgress()
   const { cases } = useCases()
+  const { practice } = usePractice()
+  const pStats = practiceCourseStats(practice, course.id, course.topics.length)
+  const pAda = practiceAvailableCyber(course.id)
   React.useEffect(() => {
     if (state.last !== course.id)
       update((s) => ({ ...s, last: course.id }))
@@ -120,6 +132,12 @@ export function CoursePage({ course }: { course: Course }) {
           ? "Selesai"
           : "Tersedia"
         : "Segera (fase berikutnya)",
+    ],
+    [
+      "Praktik",
+      pAda
+        ? `${pStats.selesai}/${course.topics.length} selesai . ${pStats.bintang}/${pStats.maksBintang} bintang`
+        : "Menyusul (fase berikutnya)",
     ],
     ["Total XP course", String(course.topics.length * 195 + 540)],
     ["Progress kamu", `${pct}%`],
@@ -238,7 +256,10 @@ export function CoursePage({ course }: { course: Course }) {
                 <span>
                   Lesson{" "}
                   <span className="ml-2 text-sm font-normal text-muted-foreground">
-                    {course.topics.length} lesson, quiz di tiap lesson
+                    {course.topics.length} lesson
+                    {pAda
+                      ? `, praktik 3 langkah dan quiz di tiap lesson (${pStats.selesai} praktik selesai)`
+                      : ", quiz di tiap lesson, praktik menyusul"}
                   </span>
                 </span>
               </AccordionTrigger>
@@ -269,10 +290,18 @@ export function CoursePage({ course }: { course: Course }) {
                           )
                         }
                         title={t}
-                        sub={`Lesson ${i + 1} . Materi dan quiz 3 soal . 120 XP${
+                        sub={`Lesson ${i + 1} . Materi, praktik, dan quiz 3 soal . 120 XP${
                           state.quiz[`${course.id}:${i}`] != null
                             ? ` . Quiz terbaik ${state.quiz[`${course.id}:${i}`]}/3`
                             : ""
+                        }${
+                          practiceForCyber(course.id, i)
+                            ? practice.done[practiceKeyCyber(course.id, i)]
+                              ? ` . Praktik ${practice.done[practiceKeyCyber(course.id, i)].stars}/3 bintang`
+                              : practice.draft[practiceKeyCyber(course.id, i)]
+                                ? " . Praktik berjalan"
+                                : " . Praktik tersedia"
+                            : " . Praktik menyusul"
                         }`}
                         href={open ? `#/lesson/${course.id}/${i}` : undefined}
                         lockedHint="Selesaikan lesson sebelumnya"
