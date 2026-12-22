@@ -996,7 +996,7 @@ export function BackendLessonPage({
         Praktik learning by doing bertahap untuk jalur Backend menyusul dan
         akan menyatu dengan latihan ngoding di bawah, bukan menjadi latihan
         kedua yang membingungkan. Saat ini praktik bertahap tersedia penuh di
-        Keamanan Siber course 1-40.
+        Keamanan Siber course 1-50.
       </p>
 
       <div className="mt-5">

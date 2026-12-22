@@ -355,7 +355,7 @@ export function PracticeSection({
       className="mt-5 rounded-2xl border bg-card p-6 sm:p-8"
     >
       {header}
-      <div className="mt-5 flex items-center gap-3 text-sm text-muted-foreground">
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
         <span className="shrink-0">
           Langkah {stepIdx + 1} dari 3 . {LANGKAH_LABEL[stepIdx]}
         </span>
@@ -519,7 +519,7 @@ export function PracticeSection({
           <div>
             <div className="grid gap-4 sm:grid-cols-2">
               {step.fields.map((f, i) => (
-                <div key={f.label} className="flex flex-col gap-1.5">
+                <div key={f.label} className="flex min-w-0 flex-col gap-1.5">
                   <Label htmlFor={`pf-${i}`}>{f.label}</Label>
                   {f.opsi ? (
                     <select
@@ -531,7 +531,7 @@ export function PracticeSection({
                         v[i] = e.target.value
                         setValues(v)
                       }}
-                      className="h-9 rounded-md border bg-background px-3 text-sm"
+                      className="h-9 w-full min-w-0 max-w-full truncate rounded-md border bg-background px-3 text-sm"
                     >
                       <option value="">Pilih…</option>
                       {f.opsi.map((o) => (
@@ -563,7 +563,7 @@ export function PracticeSection({
             <p className="mt-4 mb-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
               Pratinjau hasil simulasi
             </p>
-            <pre className="codebox !mt-0 whitespace-pre-wrap break-words" aria-label="Pratinjau hasil">
+            <pre className="codebox !mt-0 max-w-full !overflow-visible whitespace-pre-wrap [overflow-wrap:anywhere]" aria-label="Pratinjau hasil">
               {step.template.replace(/\{(\d+)\}/g, (_, n) =>
                 values[+n]?.trim() ? values[+n].trim() : "…"
               )}
