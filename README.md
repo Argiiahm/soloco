@@ -256,8 +256,11 @@ urut proses, isi field yang mengubah hasil, perbaiki kode atau
 konfigurasi, keputusan operasional dengan konsekuensi), 3 langkah
 dari terbimbing sampai tantangan kecil, umpan balik seketika,
 petunjuk bertingkat, bintang 1-3 dan XP praktik. Keamanan Siber
-course 1-10 sudah terisi penuh, seluruh 81 lesson. Course cybersec
-11-90 dan Backend ditandai Praktik menyusul di UI; fase berikutnya
+course 1-30 sudah terisi penuh, total 241 sesi praktik (Fase 1:
+course 1-10, Fase 2: course 11-20, Fase 3: course 21-30 session,
+API, secure coding, JavaScript, cloud, container, DevSecOps,
+network, firewall, dan VPN). Course cybersec 31-90 dan Backend
+ditandai Praktik menyusul di UI; fase berikutnya
 mengisi per batch sampai seluruh 116 course, dan praktik Backend
 akan menyatu dengan latihan ngoding yang sudah ada. Status praktik
 tersimpan terpisah di soloco-practice-v1, bisa dilanjutkan setelah
