@@ -289,7 +289,7 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
         />
       ) : (
         <PracticeComingSoon
-          note={`Praktik learning by doing untuk course ${course.id} menyusul di fase berikutnya. Saat ini praktik bertahap tersedia penuh di course 1-50, dan materi serta quiz lesson ini tetap bisa dikerjakan seperti biasa.`}
+          note={`Praktik learning by doing untuk course ${course.id} menyusul di fase berikutnya. Saat ini praktik bertahap tersedia penuh di course 1-90, dan materi serta quiz lesson ini tetap bisa dikerjakan seperti biasa.`}
         />
       )}
 

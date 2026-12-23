@@ -69,10 +69,22 @@ export type PracticeStep = PracticeStepBase &
         kind: "kode"
         lang: string
         starter: string
-        checks: { label: string; pattern: string }[]
+        checks: { label: string; pattern: string; flags?: string }[]
         solusi: string
       }
   )
+
+/* Spesifikasi praktik Backend: dua langkah workspace spesifik lesson.
+   Langkah ketiga (tantangan) dibangun di practice-data.ts dari latihan
+   ngoding lama lesson yang sama, jadi checker, solusi, dan progress
+   kode lama menyatu ke alur praktik, bukan latihan kedua. */
+export type BackendPracticeSpec = {
+  judul: string
+  konteks: string
+  tujuan: string
+  langkah: [PracticeStep, PracticeStep]
+  pembahasan: string
+}
 
 export type PracticeSession = {
   judul: string
@@ -110,7 +122,11 @@ export function checkTerminal(
   input: string
 ): { ok: boolean; pesan?: string } {
   const cmd = input.trim()
-  if (!cmd) return { ok: false, pesan: "Perintahnya masih kosong. Ketik perintahmu lalu jalankan." }
+  if (!cmd)
+    return {
+      ok: false,
+      pesan: "Perintahnya masih kosong. Ketik perintahmu lalu jalankan.",
+    }
   if (step.terima.some((p) => new RegExp(p, "i").test(cmd))) return { ok: true }
   const khusus = step.salah?.find(([p]) => new RegExp(p, "i").test(cmd))
   return {
@@ -127,13 +143,21 @@ export function checkIsi(
 ): { ok: boolean; pesan?: string } {
   const kosong = values.findIndex((v) => !v.trim())
   if (kosong >= 0)
-    return { ok: false, pesan: `Field "${step.fields[kosong].label}" masih kosong.` }
+    return {
+      ok: false,
+      pesan: `Field "${step.fields[kosong].label}" masih kosong.`,
+    }
   const cocok = (terima: string, nilai: string) => {
     const t = norm(terima)
     const v = norm(nilai)
     // Persis, atau nilai pilihan yang diawali frasa terima
     // (mis. terima "vlan 20" untuk pilihan "VLAN 20 tamu").
-    return v === t || new RegExp(`^${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`).test(v)
+    return (
+      v === t ||
+      new RegExp(
+        `^${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`
+      ).test(v)
+    )
   }
   const salah = step.fields.findIndex(
     (f, i) => !f.terima.some((t) => cocok(t, values[i]))
@@ -150,7 +174,9 @@ export function checkKode(
   step: Extract<PracticeStep, { kind: "kode" }>,
   code: string
 ): { ok: boolean; hasil: boolean[] } {
-  const hasil = step.checks.map((c) => new RegExp(c.pattern, "im").test(code))
+  const hasil = step.checks.map((c) =>
+    new RegExp(c.pattern, c.flags ?? "im").test(code)
+  )
   return { ok: hasil.every(Boolean), hasil }
 }
 
@@ -164,7 +190,10 @@ export function checkTandai(
   const lebih = dipilih.filter((i) => !benar.has(i)).length
   if (kurang === 0 && lebih === 0) return { ok: true }
   if (dipilih.length === 0)
-    return { ok: false, pesan: "Belum ada baris yang ditandai. Klik baris yang menjadi bukti." }
+    return {
+      ok: false,
+      pesan: "Belum ada baris yang ditandai. Klik baris yang menjadi bukti.",
+    }
   const bagian: string[] = []
   if (kurang > 0) bagian.push(`${kurang} bukti belum ditandai`)
   if (lebih > 0) bagian.push(`${lebih} baris yang ditandai bukan bukti`)

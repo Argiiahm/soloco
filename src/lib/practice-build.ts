@@ -1,4 +1,8 @@
-import type { PracticeSession, PracticeStep } from "./practice"
+import type {
+  BackendPracticeSpec,
+  PracticeSession,
+  PracticeStep,
+} from "./practice"
 
 /* Pembangun ringkas data praktik agar tiap sesi tetap spesifik
    tanpa boilerplate. Urutan argumen konsisten di semua jenis:
@@ -13,7 +17,14 @@ export const sesi = (
   langkah: [PracticeStep, PracticeStep, PracticeStep],
   pembahasan: string,
   pelajaran: string[]
-): PracticeSession => ({ judul, konteks, tujuan, langkah, pembahasan, pelajaran })
+): PracticeSession => ({
+  judul,
+  konteks,
+  tujuan,
+  langkah,
+  pembahasan,
+  pelajaran,
+})
 
 export const term = (
   judul: string,
@@ -94,7 +105,12 @@ export const urut = (
 export const isi = (
   judul: string,
   instruksi: string,
-  fields: { label: string; terima: string[]; opsi?: string[]; placeholder?: string }[],
+  fields: {
+    label: string
+    terima: string[]
+    opsi?: string[]
+    placeholder?: string
+  }[],
   template: string,
   petunjuk: Hints,
   bahas: string,
@@ -115,7 +131,7 @@ export const kode = (
   instruksi: string,
   lang: string,
   starter: string,
-  checks: [string, string][],
+  checks: [string, string, string?][],
   solusi: string,
   petunjuk: Hints,
   bahas: string,
@@ -126,9 +142,17 @@ export const kode = (
   instruksi,
   lang,
   starter,
-  checks: checks.map(([label, pattern]) => ({ label, pattern })),
+  checks: checks.map(([label, pattern, flags]) => ({ label, pattern, flags })),
   solusi,
   petunjuk,
   bahas,
   hasil,
 })
+
+export const beSesi = (
+  judul: string,
+  konteks: string,
+  tujuan: string,
+  langkah: [PracticeStep, PracticeStep],
+  pembahasan: string
+): BackendPracticeSpec => ({ judul, konteks, tujuan, langkah, pembahasan })

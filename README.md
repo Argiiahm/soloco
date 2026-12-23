@@ -256,7 +256,7 @@ urut proses, isi field yang mengubah hasil, perbaiki kode atau
 konfigurasi, keputusan operasional dengan konsekuensi), 3 langkah
 dari terbimbing sampai tantangan kecil, umpan balik seketika,
 petunjuk bertingkat, bintang 1-3 dan XP praktik. Keamanan Siber
-course 1-50 sudah terisi penuh, total 401 sesi praktik (Fase 1:
+course 1-90 sudah terisi penuh, total 721 sesi praktik (Fase 1:
 course 1-10, Fase 2: course 11-20, Fase 3: course 21-30 session,
 API, secure coding, JavaScript, cloud, container, DevSecOps,
 network, firewall, dan VPN, Fase 4: course 31-40 security
@@ -267,12 +267,41 @@ trust, Fase 5: course 41-50 security operations, penetration
 testing fundamentals, vulnerability assessment, security testing,
 mobile security, IoT security, privacy dan data protection, secure
 software development, CTF fundamentals, dan cybersecurity career
-lab; defensif lab legal, pentest dan CTF hanya lab berizin dan
-target simulasi dengan fokus metodologi, scope, bukti, dan
-remediasi). Course cybersec 51-90 dan Backend
-ditandai Praktik menyusul di UI; fase berikutnya
-mengisi per batch sampai seluruh 116 course, dan praktik Backend
-akan menyatu dengan latihan ngoding yang sudah ada. Status praktik
+lab, Fase 6: course 51-60 wireless security, email security,
+ransomware defense, Active Directory security, Kubernetes security,
+AWS security, Entra ID dan Azure security, software supply chain
+security, GraphQL security, dan OAuth dan OIDC deep dive, Fase 7:
+course 61-70 PKI dan certificate management, post-quantum
+cryptography, detection engineering, threat hunting, memory
+forensics, cloud incident response, ICS dan OT security, AI dan
+LLM security, bug bounty, dan purple team operations, Fase 8:
+course 71-80 secrets management, backup dan recovery, endpoint
+hardening, macOS security, risk management dan GRC, GDPR dan
+privacy compliance, ISO 27001 dan SOC 2, security awareness
+programs, OSINT, dan DDoS defense; defensif lab legal, pentest
+dan CTF hanya lab berizin dan target simulasi dengan fokus
+metodologi, scope, bukti, dan remediasi, konfigurasi aman,
+deteksi, hardening, pengelolaan token, bug bounty hanya scope
+berizin, emulasi purple team terkendali, dan OSINT hanya sumber
+publik dengan etika privasi, Fase 9 penutup Keamanan Siber:
+course 81-90 protective DNS, browser security, threat modeling,
+reverse engineering hanya sampel lab aman dan sah, vulnerability
+management program, SOC analyst bootcamp, network traffic
+analysis, secure authentication design, privacy engineering, dan
+security leadership). Praktik Keamanan Siber lengkap course 1-90.
+Fase Praktik Backend 1 selesai: Backend course 1-9 seluruh 72
+lesson (Cara Kerja Web dan HTTP, Git dan Terminal, Database dan
+SQL dari Nol, Desain REST API, Go dari Nol, Go Lanjutan dan
+Concurrency, HTTP API dengan Gin, Database dengan Go, Auth dan
+Keamanan API Go) di src/lib/practice-backend-a.ts sampai -c.ts.
+Tiap sesi dua langkah workspace spesifik lesson (request builder,
+terminal, tabel database, keputusan operasional, urutan proses)
+dan langkah tantangan berupa latihan ngoding lama lesson yang sama
+dengan checker, solusi, petunjuk, penjelasan, dan kode tersimpan
+yang dipertahankan, jadi satu alur praktik sesudah
+materi/dokumentasi, bukan latihan kedua. Backend course 10-26
+tetap ditandai Praktik menyusul di UI; fase berikutnya mengisi
+Backend sampai seluruh 116 course. Status praktik
 tersimpan terpisah di soloco-practice-v1, bisa dilanjutkan setelah
 reload dan diulang untuk memperbaiki bintang, tanpa mengubah
 progress lesson, Backend, maupun studi kasus.

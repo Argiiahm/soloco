@@ -42,7 +42,9 @@ export function Stars({ n, className }: { n: number; className?: string }) {
           strokeWidth={2}
           className={cn(
             "size-4",
-            i <= n ? "fill-amber-400 text-amber-500" : "text-muted-foreground/40"
+            i <= n
+              ? "fill-amber-400 text-amber-500"
+              : "text-muted-foreground/40"
           )}
         />
       ))}
@@ -72,11 +74,23 @@ export function PracticeSection({
   session,
   label,
   href,
+  onFinish,
+  allowSolution = false,
+  codeSeed,
+  onCodeChange,
 }: {
   pkey: string
   session: PracticeSession
   label: string
   href: string
+  /** Dipanggil saat praktik selesai (Backend: menyelesaikan lesson). */
+  onFinish?: () => void
+  /** Tampilkan tombol solusi editor (Backend: solusi latihan lama dipertahankan). */
+  allowSolution?: boolean
+  /** Kode tersimpan dari latihan lama, dipakai sebagai isi awal editor. */
+  codeSeed?: string
+  /** Simpan perubahan editor tantangan (progress kode lama tetap utuh). */
+  onCodeChange?: (code: string) => void
 }) {
   const { practice, recordDraft, finishPractice, resetPractice } = usePractice()
   const done = practice.done[pkey]
@@ -102,6 +116,7 @@ export function PracticeSection({
   const [code, setCode] = React.useState("")
   const [codeChecks, setCodeChecks] = React.useState<boolean[] | null>(null)
   const [wrongOpts, setWrongOpts] = React.useState<number[]>([])
+  const [showSolution, setShowSolution] = React.useState(false)
 
   const step: PracticeStep = session.langkah[stepIdx]
 
@@ -112,14 +127,15 @@ export function PracticeSection({
       setPicked([])
       setOrder([])
       setValues(s.kind === "isi" ? s.fields.map(() => "") : [])
-      setCode(s.kind === "kode" ? s.starter : "")
+      setCode(s.kind === "kode" ? (codeSeed ?? s.starter) : "")
       setCodeChecks(null)
+      setShowSolution(false)
       setWrongOpts([])
       setFeedback(null)
       setStepDone(false)
       setHintLevel(0)
     },
-    [session]
+    [session, codeSeed]
   )
 
   const begin = (fromStep: number, m: number, h: number) => {
@@ -156,6 +172,7 @@ export function PracticeSection({
     } else {
       const stars = starsFor(mistakes, hints)
       finishPractice(pkey, stars)
+      onFinish?.()
       setFinished({ stars, xp: xpForStars(stars) })
       toast.success("Praktik selesai", {
         description: `${stars} bintang, +${xpForStars(stars)} XP praktik dari ${session.judul}.`,
@@ -202,8 +219,12 @@ export function PracticeSection({
       setCodeChecks(r.hasil)
       if (r.ok) succeed()
       else {
-        const gagal = step.checks.filter((_, i) => !r.hasil[i]).map((c) => c.label)
-        fail(`Belum lolos: ${gagal.join("; ")}. Perbaiki di editor lalu periksa lagi.`)
+        const gagal = step.checks
+          .filter((_, i) => !r.hasil[i])
+          .map((c) => c.label)
+        fail(
+          `Belum lolos: ${gagal.join("; ")}. Perbaiki di editor lalu periksa lagi.`
+        )
       }
     }
   }
@@ -226,12 +247,16 @@ export function PracticeSection({
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <HugeiconsIcon icon={Hammer01Icon} strokeWidth={2} className="size-5 text-primary" />
+          <HugeiconsIcon
+            icon={Hammer01Icon}
+            strokeWidth={2}
+            className="size-5 text-primary"
+          />
           Praktik: {session.judul}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Learning by doing, 3 langkah bertahap di workspace simulasi. Sampai
-          60 XP praktik dan 3 bintang.
+          Learning by doing, 3 langkah bertahap di workspace simulasi. Sampai 60
+          XP praktik dan 3 bintang.
         </p>
       </div>
       {done && !started && (
@@ -282,7 +307,9 @@ export function PracticeSection({
         <div className="mt-5 flex flex-wrap items-center gap-3">
           {draft && draft.step > 0 ? (
             <>
-              <Button onClick={() => begin(draft.step, draft.mistakes, draft.hints)}>
+              <Button
+                onClick={() => begin(draft.step, draft.mistakes, draft.hints)}
+              >
                 Lanjutkan dari langkah {draft.step + 1}
               </Button>
               <Button variant="outline" onClick={restart}>
@@ -374,7 +401,10 @@ export function PracticeSection({
       <div className="mt-4 rounded-xl border bg-muted/40 p-4 sm:p-5">
         {step.kind === "terminal" && (
           <div>
-            <pre className="codebox !mt-0 whitespace-pre-wrap break-words" aria-label="Terminal simulasi">
+            <pre
+              className="codebox !mt-0 break-words whitespace-pre-wrap"
+              aria-label="Terminal simulasi"
+            >
               {step.bukti}
             </pre>
             <form
@@ -474,33 +504,35 @@ export function PracticeSection({
               Klik langkah sesuai urutan yang benar
             </p>
             <div className="flex flex-col gap-2">
-              {shuffleSeed(`${pkey}:${stepIdx}`, step.langkah.length).map((li) => {
-                const pos = order.indexOf(li)
-                return (
-                  <button
-                    key={li}
-                    type="button"
-                    disabled={stepDone || pos >= 0}
-                    onClick={() => setOrder([...order, li])}
-                    className={cn(
-                      "flex items-center gap-3 rounded-lg border bg-background px-3.5 py-2.5 text-left text-sm leading-relaxed transition-colors",
-                      pos >= 0 && "border-primary/60 bg-primary/5"
-                    )}
-                  >
-                    <span
+              {shuffleSeed(`${pkey}:${stepIdx}`, step.langkah.length).map(
+                (li) => {
+                  const pos = order.indexOf(li)
+                  return (
+                    <button
+                      key={li}
+                      type="button"
+                      disabled={stepDone || pos >= 0}
+                      onClick={() => setOrder([...order, li])}
                       className={cn(
-                        "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
-                        pos >= 0
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-muted text-muted-foreground"
+                        "flex items-center gap-3 rounded-lg border bg-background px-3.5 py-2.5 text-left text-sm leading-relaxed transition-colors",
+                        pos >= 0 && "border-primary/60 bg-primary/5"
                       )}
                     >
-                      {pos >= 0 ? pos + 1 : "·"}
-                    </span>
-                    {step.langkah[li]}
-                  </button>
-                )
-              })}
+                      <span
+                        className={cn(
+                          "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+                          pos >= 0
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted text-muted-foreground"
+                        )}
+                      >
+                        {pos >= 0 ? pos + 1 : "·"}
+                      </span>
+                      {step.langkah[li]}
+                    </button>
+                  )
+                }
+              )}
             </div>
             {order.length > 0 && !stepDone && (
               <Button
@@ -531,7 +563,7 @@ export function PracticeSection({
                         v[i] = e.target.value
                         setValues(v)
                       }}
-                      className="h-9 w-full min-w-0 max-w-full truncate rounded-md border bg-background px-3 text-sm"
+                      className="h-9 w-full max-w-full min-w-0 truncate rounded-md border bg-background px-3 text-sm"
                     >
                       <option value="">Pilih…</option>
                       {f.opsi.map((o) => (
@@ -563,7 +595,10 @@ export function PracticeSection({
             <p className="mt-4 mb-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
               Pratinjau hasil simulasi
             </p>
-            <pre className="codebox !mt-0 max-w-full !overflow-visible whitespace-pre-wrap [overflow-wrap:anywhere]" aria-label="Pratinjau hasil">
+            <pre
+              className="codebox !mt-0 max-w-full !overflow-visible [overflow-wrap:anywhere] whitespace-pre-wrap"
+              aria-label="Pratinjau hasil"
+            >
               {step.template.replace(/\{(\d+)\}/g, (_, n) =>
                 values[+n]?.trim() ? values[+n].trim() : "…"
               )}
@@ -580,18 +615,56 @@ export function PracticeSection({
               id="practice-code"
               value={code}
               disabled={stepDone}
-              onChange={(e) => setCode(e.target.value)}
+              onChange={(e) => {
+                setCode(e.target.value)
+                onCodeChange?.(e.target.value)
+              }}
               className="min-h-40 bg-background font-mono text-[13px] leading-relaxed"
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
             />
+            {allowSolution && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowSolution(!showSolution)}
+                >
+                  {showSolution ? "Sembunyikan solusi" : "Lihat solusi"}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={stepDone}
+                  onClick={() => {
+                    setCode(step.starter)
+                    onCodeChange?.(step.starter)
+                    setCodeChecks(null)
+                  }}
+                >
+                  Reset kode
+                </Button>
+              </div>
+            )}
+            {allowSolution && showSolution && (
+              <pre
+                className="codebox max-w-full [overflow-wrap:anywhere] whitespace-pre-wrap"
+                aria-label="Solusi tantangan"
+              >
+                {step.solusi}
+              </pre>
+            )}
             {codeChecks && (
               <ul className="mt-3 flex flex-col gap-1.5 text-sm">
                 {step.checks.map((c, i) => (
                   <li key={c.label} className="flex items-center gap-2">
                     <HugeiconsIcon
-                      icon={codeChecks[i] ? CheckmarkCircle02Icon : AlertCircleIcon}
+                      icon={
+                        codeChecks[i] ? CheckmarkCircle02Icon : AlertCircleIcon
+                      }
                       strokeWidth={2}
                       className={cn(
                         "size-4 shrink-0",
@@ -610,7 +683,11 @@ export function PracticeSection({
       {hintLevel > 0 && (
         <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
           <p className="flex items-center gap-2 text-sm font-semibold">
-            <HugeiconsIcon icon={LightbulbIcon} strokeWidth={2} className="size-4" />
+            <HugeiconsIcon
+              icon={LightbulbIcon}
+              strokeWidth={2}
+              className="size-4"
+            />
             Petunjuk
           </p>
           <p className="mt-1.5 text-sm leading-relaxed">{step.petunjuk[0]}</p>
@@ -682,7 +759,11 @@ export function PracticeComingSoon({ note }: { note: string }) {
       className="mt-5 rounded-2xl border border-dashed bg-card p-6 sm:p-8"
     >
       <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-        <HugeiconsIcon icon={Hammer01Icon} strokeWidth={2} className="size-5 text-primary" />
+        <HugeiconsIcon
+          icon={Hammer01Icon}
+          strokeWidth={2}
+          className="size-5 text-primary"
+        />
         Praktik learning by doing
       </h2>
       <p className="mt-2 leading-relaxed text-muted-foreground">{note}</p>

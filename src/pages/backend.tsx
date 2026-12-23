@@ -49,6 +49,16 @@ import { BackendCover, LangArt } from "@/components/backend-cover"
 import { BE_CASES } from "@/lib/cases-backend"
 import { useCases, casesDoneCount, caseKeyBackend, CASE_XP } from "@/lib/cases"
 import { CaseStudyCard } from "@/components/case-study"
+import {
+  practiceAvailableBackend,
+  practiceForBackend,
+} from "@/lib/practice-data"
+import { practiceKeyBackend, usePractice } from "@/lib/practice"
+import {
+  PracticeComingSoon,
+  PracticeSection,
+  Stars,
+} from "@/components/practice"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -109,6 +119,11 @@ export function BackendCard({ course }: { course: BeCourse }) {
             {GROUP_LABEL[course.group]}
           </Badge>
           <Badge variant="outline">{course.level}</Badge>
+          <Badge variant="outline">
+            {practiceAvailableBackend(course.slug)
+              ? "Praktik 3 langkah"
+              : "Praktik menyusul"}
+          </Badge>
         </div>
         <h3 className="mt-3 leading-snug font-semibold">
           <a href={`#/course/${course.slug}`} className="hover:underline">
@@ -120,8 +135,11 @@ export function BackendCard({ course }: { course: BeCourse }) {
         </p>
         <Progress value={pct} className="mt-4" aria-label="Progress course" />
         <p className="mt-2 text-xs text-muted-foreground">
-          {course.lessons.length} lesson latihan ngoding . Ujian praktik . {pct}
-          %
+          {course.lessons.length} lesson .{" "}
+          {practiceAvailableBackend(course.slug)
+            ? "Praktik bertahap tiap lesson"
+            : "Latihan ngoding tiap lesson"}{" "}
+          . Ujian praktik . {pct}%
         </p>
         <div className="mt-4 flex items-center justify-between gap-3">
           <StatusBadgeBe course={course} />
@@ -626,6 +644,7 @@ export function BackendCatalogPage({
 
 export function BackendCoursePage({ course }: { course: BeCourse }) {
   const { be, updateBe } = useBackend()
+  const { practice } = usePractice()
   React.useEffect(() => {
     if (be.last !== course.slug) updateBe((s) => ({ ...s, last: course.slug }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -670,6 +689,11 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
               {GROUP_LABEL[course.group]}
             </Badge>
             <Badge variant="outline">{course.level}</Badge>
+            <Badge variant="outline">
+              {practiceAvailableBackend(course.slug)
+                ? "Praktik 3 langkah tiap lesson"
+                : "Praktik menyusul"}
+            </Badge>
             <StatusBadgeBe course={course} />
           </div>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight">
@@ -704,7 +728,9 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
 
       <section className="mt-8">
         <h2 className="mb-4 text-xl font-semibold tracking-tight">
-          Lesson latihan ngoding
+          {practiceAvailableBackend(course.slug)
+            ? "Lesson dan praktik bertahap"
+            : "Lesson latihan ngoding"}
         </h2>
         <div className="flex flex-col gap-3">
           {course.lessons.map((lesson, i) => {
@@ -744,11 +770,27 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="leading-snug font-medium">{lesson.title}</div>
-                  <div className="mt-0.5 text-sm text-muted-foreground">
-                    {lesson.docs
-                      ? "Dokumentasi lengkap, contoh kode, latihan "
-                      : "Penjelasan, contoh kode, latihan "}
-                    {lesson.exercise.lang} . 120 XP
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+                    <span>
+                      {lesson.docs
+                        ? "Dokumentasi lengkap, contoh kode, "
+                        : "Penjelasan, contoh kode, "}
+                      {practiceForBackend(course.slug, i)
+                        ? "praktik 3 langkah"
+                        : `latihan ${lesson.exercise.lang}`}{" "}
+                      . 120 XP
+                    </span>
+                    {practice.done[practiceKeyBackend(course.slug, i)] && (
+                      <Stars
+                        n={
+                          practice.done[practiceKeyBackend(course.slug, i)]
+                            .stars
+                        }
+                      />
+                    )}
+                    {!practiceForBackend(course.slug, i) && (
+                      <span>. Praktik menyusul</span>
+                    )}
                   </div>
                 </div>
                 {open ? (
@@ -862,9 +904,13 @@ export function BackendLessonPage({
   idx: number
 }) {
   const { be, updateBe } = useBackend()
+  const { practice } = usePractice()
   const lesson = course.lessons[idx]
   const done = !!be.lessons[`${course.slug}:${idx}`]
   const [passed, setPassed] = React.useState(false)
+  const practiceSession = practiceForBackend(course.slug, idx)
+  const practiceDone = !!practice.done[practiceKeyBackend(course.slug, idx)]
+  const lessonPassed = passed || practiceDone
   const pct = Math.round(((idx + 1) / course.lessons.length) * 100)
 
   React.useEffect(() => {
@@ -992,23 +1038,40 @@ export function BackendLessonPage({
         {lesson.docs && <BackendDocs docs={lesson.docs} />}
       </article>
 
-      <p className="mt-5 rounded-xl border border-dashed px-4 py-3 text-sm text-muted-foreground">
-        Praktik learning by doing bertahap untuk jalur Backend menyusul dan
-        akan menyatu dengan latihan ngoding di bawah, bukan menjadi latihan
-        kedua yang membingungkan. Saat ini praktik bertahap tersedia penuh di
-        Keamanan Siber course 1-50.
-      </p>
-
-      <div className="mt-5">
-        <CodeExercise
-          exercise={lesson.exercise}
-          storageKey={`${course.slug}:${idx}`}
-          onPass={() => {
+      {practiceSession ? (
+        <PracticeSection
+          pkey={practiceKeyBackend(course.slug, idx)}
+          session={practiceSession}
+          label={`${course.title}: ${lesson.title}`}
+          href={`#/lesson/${course.slug}/${idx}`}
+          allowSolution
+          codeSeed={be.code[`${course.slug}:${idx}`]}
+          onCodeChange={(code) =>
+            updateBe((s) => ({
+              ...s,
+              code: { ...s.code, [`${course.slug}:${idx}`]: code },
+            }))
+          }
+          onFinish={() => {
             setPassed(true)
             complete(false)
           }}
         />
-      </div>
+      ) : (
+        <>
+          <PracticeComingSoon note="Praktik learning by doing bertahap untuk course ini menyusul dan akan menyatu dengan latihan ngoding di bawah, bukan menjadi latihan kedua yang membingungkan. Saat ini praktik bertahap Backend tersedia di course 1-9 dan penuh di Keamanan Siber course 1-90." />
+          <div className="mt-5">
+            <CodeExercise
+              exercise={lesson.exercise}
+              storageKey={`${course.slug}:${idx}`}
+              onPass={() => {
+                setPassed(true)
+                complete(false)
+              }}
+            />
+          </div>
+        </>
+      )}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <Button asChild variant="outline">
@@ -1022,21 +1085,26 @@ export function BackendLessonPage({
             {idx > 0 ? "Lesson sebelumnya" : "Kembali ke course"}
           </a>
         </Button>
-        <Button onClick={() => complete(true)} disabled={!done && !passed}>
+        <Button
+          onClick={() => complete(true)}
+          disabled={!done && !lessonPassed}
+        >
           Tandai selesai dan lanjut
         </Button>
       </div>
-      {!done && !passed && (
+      {!done && !lessonPassed && (
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <p className="text-sm text-muted-foreground">
-            Luluskan latihan ngoding di atas untuk menyelesaikan lesson ini.
+            {practiceSession
+              ? "Selesaikan praktik 3 langkah di atas untuk menyelesaikan lesson ini."
+              : "Luluskan latihan ngoding di atas untuk menyelesaikan lesson ini."}
           </p>
           <Button variant="ghost" size="sm" onClick={() => complete(true)}>
             Saya sudah praktik di komputer sendiri, tandai selesai
           </Button>
         </div>
       )}
-      {(done || passed) && (
+      {(done || lessonPassed) && (
         <p className="mt-3 text-sm text-muted-foreground">
           Lesson ini selesai. Lanjut ke lesson berikutnya kapan pun siap.
         </p>
