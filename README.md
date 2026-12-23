@@ -306,10 +306,17 @@ dari Nol, Node.js Dasar, NestJS dari Nol, NestJS Database dan
 Prisma, Auth NestJS, Testing NestJS) di
 src/lib/practice-backend-d.ts sampai -f.ts, pola yang sama dua
 langkah workspace spesifik lesson plus tantangan latihan ngoding
-lama lesson yang sama. Total praktik Backend kini 144 sesi
-course 1-18. Backend course 19-26
-tetap ditandai Praktik menyusul di UI; fase berikutnya mengisi
-Backend sampai seluruh 116 course. Status praktik
+lama lesson yang sama.
+Fase Praktik Backend 3 (penutup) selesai: Backend course 19-26
+seluruh 64 lesson (Arsitektur NestJS, Proyek Akhir NestJS,
+Database Lanjutan dan Redis, Docker dari Nol, CI/CD GitHub
+Actions, Deploy dan Observability, Microservices dan Message
+Queue, System Design untuk Backend) di
+src/lib/practice-backend-g.ts sampai -i.ts, pola yang sama.
+Praktik learning by doing kini lengkap di kedua jalur:
+Keamanan Siber 90 course 721 sesi, Backend 26 course 208 sesi,
+total 116 course 929 sesi praktik, tanpa course yang tertinggal.
+Status praktik
 tersimpan terpisah di soloco-practice-v1, bisa dilanjutkan setelah
 reload dan diulang untuk memperbaiki bintang, tanpa mengubah
 progress lesson, Backend, maupun studi kasus.

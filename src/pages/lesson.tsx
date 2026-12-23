@@ -23,10 +23,15 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import { QuizQuestions, grade, ResultAlert, type QuizResult } from "@/components/quiz"
+import {
+  QuizQuestions,
+  grade,
+  ResultAlert,
+  type QuizResult,
+} from "@/components/quiz"
 import { practiceForCyber } from "@/lib/practice-data"
 import { practiceKeyCyber } from "@/lib/practice"
-import { PracticeSection, PracticeComingSoon } from "@/components/practice"
+import { PracticeSection } from "@/components/practice"
 
 export function LessonPage({ course, idx }: { course: Course; idx: number }) {
   const { state, update } = useProgress()
@@ -55,7 +60,8 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
       <div className="rounded-xl border border-dashed px-6 py-14 text-center">
         <h1 className="text-lg font-semibold">Lesson ini masih terkunci</h1>
         <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
-          Selesaikan lesson sebelumnya di {course.title} untuk membuka lesson ini.
+          Selesaikan lesson sebelumnya di {course.title} untuk membuka lesson
+          ini.
         </p>
         <Button asChild className="mt-5">
           <a href={`#/course/${course.id}`}>Kembali ke course</a>
@@ -100,7 +106,8 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
         : `#/challenge/${course.id}`
   }
 
-  const canComplete = done || (result != null && result.unanswered === 0 && result.score >= 2)
+  const canComplete =
+    done || (result != null && result.unanswered === 0 && result.score >= 2)
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -111,7 +118,9 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href={`#/course/${course.id}`}>{course.title}</BreadcrumbLink>
+            <BreadcrumbLink href={`#/course/${course.id}`}>
+              {course.title}
+            </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -149,7 +158,9 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
             </Badge>
           )}
         </div>
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight">{body.topic}</h1>
+        <h1 className="mt-4 text-3xl font-semibold tracking-tight">
+          {body.topic}
+        </h1>
 
         <div className="mt-6 rounded-xl bg-muted/60 p-5">
           <h2 className="text-sm font-semibold tracking-wide uppercase">
@@ -169,7 +180,9 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
           </ul>
         </div>
 
-        <h2 className="mt-8 text-xl font-semibold tracking-tight">Konsep inti</h2>
+        <h2 className="mt-8 text-xl font-semibold tracking-tight">
+          Konsep inti
+        </h2>
         <p className="mt-3 leading-relaxed">{body.core}</p>
 
         <h2 className="mt-8 text-xl font-semibold tracking-tight">
@@ -216,7 +229,11 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
 
         <div className="mt-5 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5 text-amber-950">
           <h2 className="flex items-center gap-2 font-semibold">
-            <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} className="size-5" />
+            <HugeiconsIcon
+              icon={Alert02Icon}
+              strokeWidth={2}
+              className="size-5"
+            />
             Kesalahan umum dan miskonsepsi
           </h2>
           {body.mistakeClaim ? (
@@ -287,11 +304,7 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
           label={`${course.title}: ${body.topic}`}
           href={`#/lesson/${course.id}/${idx}`}
         />
-      ) : (
-        <PracticeComingSoon
-          note={`Praktik learning by doing untuk course ${course.id} menyusul di fase berikutnya. Saat ini praktik bertahap tersedia penuh di course 1-90, dan materi serta quiz lesson ini tetap bisa dikerjakan seperti biasa.`}
-        />
-      )}
+      ) : null}
 
       <section
         aria-label="Quiz lesson"
@@ -337,7 +350,9 @@ export function LessonPage({ course, idx }: { course: Course; idx: number }) {
         <Button asChild variant="outline">
           <a
             href={
-              idx > 0 ? `#/lesson/${course.id}/${idx - 1}` : `#/course/${course.id}`
+              idx > 0
+                ? `#/lesson/${course.id}/${idx - 1}`
+                : `#/course/${course.id}`
             }
           >
             {idx > 0 ? "Lesson sebelumnya" : "Kembali ke course"}

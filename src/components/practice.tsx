@@ -801,22 +801,3 @@ export function PracticeSection({
     </section>
   )
 }
-
-export function PracticeComingSoon({ note }: { note: string }) {
-  return (
-    <section
-      aria-label="Praktik menyusul"
-      className="mt-5 rounded-2xl border border-dashed bg-card p-6 sm:p-8"
-    >
-      <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-        <HugeiconsIcon
-          icon={Hammer01Icon}
-          strokeWidth={2}
-          className="size-5 text-primary"
-        />
-        Praktik learning by doing
-      </h2>
-      <p className="mt-2 leading-relaxed text-muted-foreground">{note}</p>
-    </section>
-  )
-}

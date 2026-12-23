@@ -50,6 +50,9 @@ import { PRACTICE_BACKEND_C } from "./practice-backend-c"
 import { PRACTICE_BACKEND_D } from "./practice-backend-d"
 import { PRACTICE_BACKEND_E } from "./practice-backend-e"
 import { PRACTICE_BACKEND_F } from "./practice-backend-f"
+import { PRACTICE_BACKEND_G } from "./practice-backend-g"
+import { PRACTICE_BACKEND_H } from "./practice-backend-h"
+import { PRACTICE_BACKEND_I } from "./practice-backend-i"
 import { BE_COURSES } from "./backend-data"
 
 /* Registri praktik learning-by-doing.
@@ -89,8 +92,15 @@ import { BE_COURSES } from "./backend-data"
    nestjs-dari-nol, nestjs-database, nestjs-auth, nestjs-testing),
    seluruh 72 lesson di practice-backend-d.ts sampai -f.ts, pola
    yang sama: dua langkah workspace spesifik lesson plus tantangan
-   latihan ngoding lama. Total praktik Backend kini 144 sesi
-   course 1-18. Backend course 19-26 tetap menyusul. */
+   latihan ngoding lama. Total praktik Backend saat itu 144 sesi
+   course 1-18.
+   Fase Praktik Backend 3 (penutup): Backend course 19-26
+   (nestjs-arsitektur, nestjs-proyek-akhir, database-lanjutan-redis,
+   docker-dari-nol, cicd-github-actions, deploy-observability,
+   microservices-queue, system-design), seluruh 64 lesson di
+   practice-backend-g.ts sampai -i.ts, pola yang sama. Praktik kini
+   lengkap: Keamanan Siber 90 course 721 sesi, Backend 26 course
+   208 sesi, total 116 course 929 sesi. */
 
 export const PRACTICE_CYBER: Record<number, PracticeSession[]> = {
   ...PRACTICE_CYBER_A,
@@ -158,6 +168,9 @@ const PRACTICE_BACKEND_SPEC = {
   ...PRACTICE_BACKEND_D,
   ...PRACTICE_BACKEND_E,
   ...PRACTICE_BACKEND_F,
+  ...PRACTICE_BACKEND_G,
+  ...PRACTICE_BACKEND_H,
+  ...PRACTICE_BACKEND_I,
 }
 
 /* Sesi praktik Backend dibangun dari spesifikasi dua langkah plus

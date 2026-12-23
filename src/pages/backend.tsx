@@ -49,16 +49,9 @@ import { BackendCover, LangArt } from "@/components/backend-cover"
 import { BE_CASES } from "@/lib/cases-backend"
 import { useCases, casesDoneCount, caseKeyBackend, CASE_XP } from "@/lib/cases"
 import { CaseStudyCard } from "@/components/case-study"
-import {
-  practiceAvailableBackend,
-  practiceForBackend,
-} from "@/lib/practice-data"
+import { practiceForBackend } from "@/lib/practice-data"
 import { practiceKeyBackend, usePractice } from "@/lib/practice"
-import {
-  PracticeComingSoon,
-  PracticeSection,
-  Stars,
-} from "@/components/practice"
+import { PracticeSection, Stars } from "@/components/practice"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -119,11 +112,7 @@ export function BackendCard({ course }: { course: BeCourse }) {
             {GROUP_LABEL[course.group]}
           </Badge>
           <Badge variant="outline">{course.level}</Badge>
-          <Badge variant="outline">
-            {practiceAvailableBackend(course.slug)
-              ? "Praktik 3 langkah"
-              : "Praktik menyusul"}
-          </Badge>
+          <Badge variant="outline">Praktik 3 langkah</Badge>
         </div>
         <h3 className="mt-3 leading-snug font-semibold">
           <a href={`#/course/${course.slug}`} className="hover:underline">
@@ -135,11 +124,8 @@ export function BackendCard({ course }: { course: BeCourse }) {
         </p>
         <Progress value={pct} className="mt-4" aria-label="Progress course" />
         <p className="mt-2 text-xs text-muted-foreground">
-          {course.lessons.length} lesson .{" "}
-          {practiceAvailableBackend(course.slug)
-            ? "Praktik bertahap tiap lesson"
-            : "Latihan ngoding tiap lesson"}{" "}
-          . Ujian praktik . {pct}%
+          {course.lessons.length} lesson . Praktik bertahap tiap lesson . Ujian
+          praktik . {pct}%
         </p>
         <div className="mt-4 flex items-center justify-between gap-3">
           <StatusBadgeBe course={course} />
@@ -689,11 +675,7 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
               {GROUP_LABEL[course.group]}
             </Badge>
             <Badge variant="outline">{course.level}</Badge>
-            <Badge variant="outline">
-              {practiceAvailableBackend(course.slug)
-                ? "Praktik 3 langkah tiap lesson"
-                : "Praktik menyusul"}
-            </Badge>
+            <Badge variant="outline">Praktik 3 langkah tiap lesson</Badge>
             <StatusBadgeBe course={course} />
           </div>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight">
@@ -728,9 +710,7 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
 
       <section className="mt-8">
         <h2 className="mb-4 text-xl font-semibold tracking-tight">
-          {practiceAvailableBackend(course.slug)
-            ? "Lesson dan praktik bertahap"
-            : "Lesson latihan ngoding"}
+          Lesson dan praktik bertahap
         </h2>
         <div className="flex flex-col gap-3">
           {course.lessons.map((lesson, i) => {
@@ -787,9 +767,6 @@ export function BackendCoursePage({ course }: { course: BeCourse }) {
                             .stars
                         }
                       />
-                    )}
-                    {!practiceForBackend(course.slug, i) && (
-                      <span>. Praktik menyusul</span>
                     )}
                   </div>
                 </div>
@@ -1058,19 +1035,16 @@ export function BackendLessonPage({
           }}
         />
       ) : (
-        <>
-          <PracticeComingSoon note="Praktik learning by doing bertahap untuk course ini menyusul dan akan menyatu dengan latihan ngoding di bawah, bukan menjadi latihan kedua yang membingungkan. Saat ini praktik bertahap Backend tersedia di course 1-18 dan penuh di Keamanan Siber course 1-90." />
-          <div className="mt-5">
-            <CodeExercise
-              exercise={lesson.exercise}
-              storageKey={`${course.slug}:${idx}`}
-              onPass={() => {
-                setPassed(true)
-                complete(false)
-              }}
-            />
-          </div>
-        </>
+        <div className="mt-5">
+          <CodeExercise
+            exercise={lesson.exercise}
+            storageKey={`${course.slug}:${idx}`}
+            onPass={() => {
+              setPassed(true)
+              complete(false)
+            }}
+          />
+        </div>
       )}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">

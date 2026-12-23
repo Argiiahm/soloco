@@ -22,10 +22,7 @@ import { CatIcon, CourseCover, StatusBadge } from "@/components/course-card"
 import { CYBER_CASES } from "@/lib/cases-cyber"
 import { useCases, caseKeyCyber } from "@/lib/cases"
 import { CaseStudyCard } from "@/components/case-study"
-import {
-  practiceAvailableCyber,
-  practiceForCyber,
-} from "@/lib/practice-data"
+import { practiceAvailableCyber, practiceForCyber } from "@/lib/practice-data"
 import {
   practiceCourseStats,
   practiceKeyCyber,
@@ -89,7 +86,11 @@ function MissionRow({
         <div className="mt-0.5 text-sm text-muted-foreground">{sub}</div>
       </div>
       {href ? (
-        <Button asChild size="sm" variant={rowState === "done" ? "outline" : "default"}>
+        <Button
+          asChild
+          size="sm"
+          variant={rowState === "done" ? "outline" : "default"}
+        >
           <a href={href}>{rowState === "done" ? "Ulangi" : "Mulai"}</a>
         </Button>
       ) : (
@@ -108,8 +109,7 @@ export function CoursePage({ course }: { course: Course }) {
   const pStats = practiceCourseStats(practice, course.id, course.topics.length)
   const pAda = practiceAvailableCyber(course.id)
   React.useEffect(() => {
-    if (state.last !== course.id)
-      update((s) => ({ ...s, last: course.id }))
+    if (state.last !== course.id) update((s) => ({ ...s, last: course.id }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course.id])
 
@@ -137,7 +137,7 @@ export function CoursePage({ course }: { course: Course }) {
       "Praktik",
       pAda
         ? `${pStats.selesai}/${course.topics.length} selesai . ${pStats.bintang}/${pStats.maksBintang} bintang`
-        : "Menyusul (fase berikutnya)",
+        : "Tersedia",
     ],
     ["Total XP course", String(course.topics.length * 195 + 540)],
     ["Progress kamu", `${pct}%`],
@@ -220,7 +220,11 @@ export function CoursePage({ course }: { course: Course }) {
                 </React.Fragment>
               ))}
             </dl>
-            <Progress value={pct} aria-label="Progress course" className="mt-2" />
+            <Progress
+              value={pct}
+              aria-label="Progress course"
+              className="mt-2"
+            />
           </aside>
         </div>
       </section>
@@ -230,14 +234,13 @@ export function CoursePage({ course }: { course: Course }) {
           <TabsTrigger value="materi">Materi</TabsTrigger>
           <TabsTrigger value="studi-kasus">
             Studi Kasus
-            {CYBER_CASES[course.id] &&
-              cases.done[caseKeyCyber(course.id)] && (
-                <HugeiconsIcon
-                  icon={CheckmarkCircle02Icon}
-                  strokeWidth={2}
-                  className="size-4 text-emerald-600"
-                />
-              )}
+            {CYBER_CASES[course.id] && cases.done[caseKeyCyber(course.id)] && (
+              <HugeiconsIcon
+                icon={CheckmarkCircle02Icon}
+                strokeWidth={2}
+                className="size-4 text-emerald-600"
+              />
+            )}
           </TabsTrigger>
           <TabsTrigger value="referensi">Referensi</TabsTrigger>
         </TabsList>
@@ -259,7 +262,7 @@ export function CoursePage({ course }: { course: Course }) {
                     {course.topics.length} lesson
                     {pAda
                       ? `, praktik 3 langkah dan quiz di tiap lesson (${pStats.selesai} praktik selesai)`
-                      : ", quiz di tiap lesson, praktik menyusul"}
+                      : ", praktik 3 langkah dan quiz di tiap lesson"}
                   </span>
                 </span>
               </AccordionTrigger>
@@ -301,7 +304,7 @@ export function CoursePage({ course }: { course: Course }) {
                               : practice.draft[practiceKeyCyber(course.id, i)]
                                 ? " . Praktik berjalan"
                                 : " . Praktik tersedia"
-                            : " . Praktik menyusul"
+                            : " . Praktik tersedia"
                         }`}
                         href={open ? `#/lesson/${course.id}/${i}` : undefined}
                         lockedHint="Selesaikan lesson sebelumnya"
@@ -332,9 +335,17 @@ export function CoursePage({ course }: { course: Course }) {
                           className="size-5"
                         />
                       ) : chOpen ? (
-                        <HugeiconsIcon icon={Flag01Icon} strokeWidth={2} className="size-4" />
+                        <HugeiconsIcon
+                          icon={Flag01Icon}
+                          strokeWidth={2}
+                          className="size-4"
+                        />
                       ) : (
-                        <HugeiconsIcon icon={LockIcon} strokeWidth={2} className="size-4" />
+                        <HugeiconsIcon
+                          icon={LockIcon}
+                          strokeWidth={2}
+                          className="size-4"
+                        />
                       )
                     }
                     title={`Field Challenge: ${course.challenge}`}
@@ -366,9 +377,17 @@ export function CoursePage({ course }: { course: Course }) {
                           className="size-5"
                         />
                       ) : fOpen ? (
-                        <HugeiconsIcon icon={Award01Icon} strokeWidth={2} className="size-4" />
+                        <HugeiconsIcon
+                          icon={Award01Icon}
+                          strokeWidth={2}
+                          className="size-4"
+                        />
                       ) : (
-                        <HugeiconsIcon icon={LockIcon} strokeWidth={2} className="size-4" />
+                        <HugeiconsIcon
+                          icon={LockIcon}
+                          strokeWidth={2}
+                          className="size-4"
+                        />
                       )
                     }
                     title="Final Assessment"
