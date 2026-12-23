@@ -21,6 +21,7 @@ import {
   type PracticeSession,
   type PracticeStep,
 } from "@/lib/practice"
+import { runInWorker, stripTypes } from "@/lib/code-runner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -115,6 +116,8 @@ export function PracticeSection({
   const [values, setValues] = React.useState<string[]>([])
   const [code, setCode] = React.useState("")
   const [codeChecks, setCodeChecks] = React.useState<boolean[] | null>(null)
+  const [codeOutput, setCodeOutput] = React.useState<string | null>(null)
+  const [codeRunning, setCodeRunning] = React.useState(false)
   const [wrongOpts, setWrongOpts] = React.useState<number[]>([])
   const [showSolution, setShowSolution] = React.useState(false)
 
@@ -129,6 +132,7 @@ export function PracticeSection({
       setValues(s.kind === "isi" ? s.fields.map(() => "") : [])
       setCode(s.kind === "kode" ? (codeSeed ?? s.starter) : "")
       setCodeChecks(null)
+      setCodeOutput(null)
       setShowSolution(false)
       setWrongOpts([])
       setFeedback(null)
@@ -193,7 +197,7 @@ export function PracticeSection({
     begin(0, 0, 0)
   }
 
-  const check = () => {
+  const check = async () => {
     if (step.kind === "terminal") {
       const r = checkTerminal(step, cmd)
       if (r.ok) succeed()
@@ -214,6 +218,23 @@ export function PracticeSection({
       const r = checkIsi(step, values)
       if (r.ok) succeed()
       else fail(r.pesan!)
+    } else if (step.kind === "kode" && step.run) {
+      setCodeRunning(true)
+      try {
+        const { output, error } = await runInWorker(stripTypes(code))
+        setCodeOutput(error ? `Error: ${error}` : output)
+        if (!error && output.trim() === (step.expected ?? "").trim()) {
+          succeed()
+        } else {
+          fail(
+            error
+              ? `Kode error saat dijalankan: ${error}. Perbaiki di editor lalu jalankan lagi.`
+              : `Output program belum cocok. Diharapkan: ${(step.expected ?? "").replace(/\n/g, " / ")}. Periksa output di bawah editor lalu coba lagi.`
+          )
+        }
+      } finally {
+        setCodeRunning(false)
+      }
     } else if (step.kind === "kode") {
       const r = checkKode(step, code)
       setCodeChecks(r.hasil)
@@ -610,7 +631,16 @@ export function PracticeSection({
           <div>
             <Label htmlFor="practice-code" className="mb-1.5 block">
               Editor {step.lang}
+              {step.run ? " — kode dijalankan di browser" : ""}
             </Label>
+            {step.run && step.expected && (
+              <p className="mb-2 text-sm text-muted-foreground">
+                Output yang diharapkan:{" "}
+                <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[13px] break-words text-foreground">
+                  {step.expected.replace(/\n/g, " / ")}
+                </code>
+              </p>
+            )}
             <Textarea
               id="practice-code"
               value={code}
@@ -643,6 +673,7 @@ export function PracticeSection({
                     setCode(step.starter)
                     onCodeChange?.(step.starter)
                     setCodeChecks(null)
+                    setCodeOutput(null)
                   }}
                 >
                   Reset kode
@@ -656,6 +687,17 @@ export function PracticeSection({
               >
                 {step.solusi}
               </pre>
+            )}
+            {codeOutput !== null && (
+              <div className="mt-3">
+                <p className="text-sm font-medium">Output program:</p>
+                <pre
+                  className="codebox max-w-full [overflow-wrap:anywhere] whitespace-pre-wrap"
+                  aria-label="Output program"
+                >
+                  {codeOutput || "(tidak ada output)"}
+                </pre>
+              </div>
             )}
             {codeChecks && (
               <ul className="mt-3 flex flex-col gap-1.5 text-sm">
@@ -735,7 +777,15 @@ export function PracticeSection({
             {stepIdx < 2 ? "Langkah berikutnya" : "Selesaikan praktik"}
           </Button>
         ) : (
-          step.kind !== "pilih" && <Button onClick={check}>Periksa</Button>
+          step.kind !== "pilih" && (
+            <Button onClick={check} disabled={codeRunning}>
+              {codeRunning
+                ? "Menjalankan..."
+                : step.kind === "kode" && step.run
+                  ? "Jalankan dan periksa"
+                  : "Periksa"}
+            </Button>
+          )
         )}
         {!stepDone && hintLevel < 2 && (
           <Button variant="outline" onClick={useHint}>

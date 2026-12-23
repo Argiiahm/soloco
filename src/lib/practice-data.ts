@@ -47,6 +47,9 @@ import { PRACTICE_CYBER_AS } from "./practice-cyber-as"
 import { PRACTICE_BACKEND_A } from "./practice-backend-a"
 import { PRACTICE_BACKEND_B } from "./practice-backend-b"
 import { PRACTICE_BACKEND_C } from "./practice-backend-c"
+import { PRACTICE_BACKEND_D } from "./practice-backend-d"
+import { PRACTICE_BACKEND_E } from "./practice-backend-e"
+import { PRACTICE_BACKEND_F } from "./practice-backend-f"
 import { BE_COURSES } from "./backend-data"
 
 /* Registri praktik learning-by-doing.
@@ -80,7 +83,14 @@ import { BE_COURSES } from "./backend-data"
    sampai -c.ts. Dua langkah workspace spesifik lesson, langkah ketiga
    adalah latihan ngoding lama lesson yang sama (checker, solusi,
    petunjuk, dan penjelasan dipertahankan), jadi satu alur praktik
-   sesudah materi/dokumentasi. Backend course 10-26 tetap menyusul. */
+   sesudah materi/dokumentasi.
+   Fase Praktik Backend 2: Backend course 10-18 (go-testing,
+   go-arsitektur, go-proyek-akhir, typescript-dari-nol, node-dasar,
+   nestjs-dari-nol, nestjs-database, nestjs-auth, nestjs-testing),
+   seluruh 72 lesson di practice-backend-d.ts sampai -f.ts, pola
+   yang sama: dua langkah workspace spesifik lesson plus tantangan
+   latihan ngoding lama. Total praktik Backend kini 144 sesi
+   course 1-18. Backend course 19-26 tetap menyusul. */
 
 export const PRACTICE_CYBER: Record<number, PracticeSession[]> = {
   ...PRACTICE_CYBER_A,
@@ -145,6 +155,9 @@ const PRACTICE_BACKEND_SPEC = {
   ...PRACTICE_BACKEND_A,
   ...PRACTICE_BACKEND_B,
   ...PRACTICE_BACKEND_C,
+  ...PRACTICE_BACKEND_D,
+  ...PRACTICE_BACKEND_E,
+  ...PRACTICE_BACKEND_F,
 }
 
 /* Sesi praktik Backend dibangun dari spesifikasi dua langkah plus
@@ -177,11 +190,16 @@ export const PRACTICE_BACKEND: Record<string, PracticeSession[]> =
                   flags: c.flags ?? "",
                 })),
                 solusi: ex.solution,
+                run: ex.kind === "run",
+                expected: ex.expected,
                 petunjuk: [ex.hint, ex.local] as [string, string],
                 bahas: ex.explain,
-                hasil: `Latihan ngoding lulus: ${(ex.checks ?? [])
-                  .map((c) => c.label)
-                  .join("; ")}.`,
+                hasil:
+                  ex.kind === "run"
+                    ? `Output program cocok dengan yang diharapkan: ${(ex.expected ?? "").replace(/\n/g, " / ")}.`
+                    : `Latihan ngoding lulus: ${(ex.checks ?? [])
+                        .map((c) => c.label)
+                        .join("; ")}.`,
               },
             ] as PracticeSession["langkah"],
             pembahasan: spec.pembahasan,

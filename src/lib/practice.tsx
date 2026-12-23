@@ -71,6 +71,9 @@ export type PracticeStep = PracticeStepBase &
         starter: string
         checks: { label: string; pattern: string; flags?: string }[]
         solusi: string
+        /** Latihan run lama: kode dijalankan di worker, output dicek. */
+        run?: boolean
+        expected?: string
       }
   )
 
@@ -177,7 +180,7 @@ export function checkKode(
   const hasil = step.checks.map((c) =>
     new RegExp(c.pattern, c.flags ?? "im").test(code)
   )
-  return { ok: hasil.every(Boolean), hasil }
+  return { ok: hasil.length > 0 && hasil.every(Boolean), hasil }
 }
 
 export function checkTandai(

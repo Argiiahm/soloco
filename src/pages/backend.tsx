@@ -1059,7 +1059,7 @@ export function BackendLessonPage({
         />
       ) : (
         <>
-          <PracticeComingSoon note="Praktik learning by doing bertahap untuk course ini menyusul dan akan menyatu dengan latihan ngoding di bawah, bukan menjadi latihan kedua yang membingungkan. Saat ini praktik bertahap Backend tersedia di course 1-9 dan penuh di Keamanan Siber course 1-90." />
+          <PracticeComingSoon note="Praktik learning by doing bertahap untuk course ini menyusul dan akan menyatu dengan latihan ngoding di bawah, bukan menjadi latihan kedua yang membingungkan. Saat ini praktik bertahap Backend tersedia di course 1-18 dan penuh di Keamanan Siber course 1-90." />
           <div className="mt-5">
             <CodeExercise
               exercise={lesson.exercise}

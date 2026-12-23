@@ -9,7 +9,7 @@ import {
   InformationCircleIcon,
 } from "@hugeicons/core-free-icons"
 import type { BeExercise } from "@/lib/backend-data"
-import { stripTypes, checkCode } from "@/lib/code-runner"
+import { stripTypes, checkCode, runInWorker } from "@/lib/code-runner"
 import { useBackend } from "@/lib/backend-store"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -20,53 +20,6 @@ import { cn } from "@/lib/utils"
      terisolasi (tanpa DOM, fetch, dan importScripts), output dicek.
    - kind "check": Go, SQL, HTTP, Git, JSON, dan sejenisnya dicek dengan
      pola yang toleran spasi, plus instruksi menjalankan di komputer sendiri. */
-
-function runInWorker(code: string): Promise<{ output: string; error?: string }> {
-  return new Promise((resolve) => {
-    const prelude = [
-      "const __logs = [];",
-      "const __fmt = (v) => typeof v === 'string' ? v : (v === undefined ? 'undefined' : JSON.stringify(v) ?? String(v));",
-      "console.log = (...a) => { __logs.push(a.map(__fmt).join(' ')); };",
-      "console.error = console.log;",
-      "self.fetch = undefined;",
-      "self.XMLHttpRequest = undefined;",
-      "self.WebSocket = undefined;",
-      "self.importScripts = undefined;",
-      "(async () => {",
-    ].join("\n")
-    const epilogue = [
-      "})().then(() => self.postMessage({ output: __logs.join('\\n') }))",
-      ".catch((e) => self.postMessage({ output: __logs.join('\\n'), error: String(e && e.message ? e.message : e) }));",
-    ].join("\n")
-    let worker: Worker
-    try {
-      const blob = new Blob([prelude + "\n" + code + "\n" + epilogue], {
-        type: "text/javascript",
-      })
-      worker = new Worker(URL.createObjectURL(blob))
-    } catch {
-      resolve({ output: "", error: "Browser tidak mendukung Web Worker." })
-      return
-    }
-    const timer = setTimeout(() => {
-      worker.terminate()
-      resolve({
-        output: "",
-        error: "Kode berjalan lebih dari 3 detik dan dihentikan. Periksa loop yang tidak berhenti.",
-      })
-    }, 3000)
-    worker.onmessage = (e) => {
-      clearTimeout(timer)
-      worker.terminate()
-      resolve(e.data)
-    }
-    worker.onerror = (e) => {
-      clearTimeout(timer)
-      worker.terminate()
-      resolve({ output: "", error: e.message || "Terjadi error saat menjalankan kode." })
-    }
-  })
-}
 
 type RunResult = {
   pass: boolean

@@ -299,7 +299,15 @@ terminal, tabel database, keputusan operasional, urutan proses)
 dan langkah tantangan berupa latihan ngoding lama lesson yang sama
 dengan checker, solusi, petunjuk, penjelasan, dan kode tersimpan
 yang dipertahankan, jadi satu alur praktik sesudah
-materi/dokumentasi, bukan latihan kedua. Backend course 10-26
+materi/dokumentasi, bukan latihan kedua.
+Fase Praktik Backend 2 selesai: Backend course 10-18 seluruh 72
+lesson (Testing Go, Arsitektur Go, Proyek Akhir Go, TypeScript
+dari Nol, Node.js Dasar, NestJS dari Nol, NestJS Database dan
+Prisma, Auth NestJS, Testing NestJS) di
+src/lib/practice-backend-d.ts sampai -f.ts, pola yang sama dua
+langkah workspace spesifik lesson plus tantangan latihan ngoding
+lama lesson yang sama. Total praktik Backend kini 144 sesi
+course 1-18. Backend course 19-26
 tetap ditandai Praktik menyusul di UI; fase berikutnya mengisi
 Backend sampai seluruh 116 course. Status praktik
 tersimpan terpisah di soloco-practice-v1, bisa dilanjutkan setelah
